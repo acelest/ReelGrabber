@@ -1,8 +1,39 @@
 #!/usr/bin/env python
+import os
+import sys
 import click
+
+# Ajouter src/ au path pour permettre l'import de reelgrabber
+sys.path.append(os.path.join(os.path.dirname(__file__), "src"))
+
+try:
+    from reelgrabber.grabber import collect_reels
+except ImportError as e:
+    click.echo(f"❌ Erreur d'import: {e}")
+    sys.exit(1)
+
 @click.command()
-@click.argument('username')
-def grab(username):
-    click.echo(f"🚀 ReelGrabber: Collecte {username}")
-if __name__ == '__main__':
-    grab()
+@click.argument("username")
+@click.option("--collect", is_flag=True, help="Collecter les liens des reels (Phase 1)")
+@click.option("--download", is_flag=True, help="Télécharger les vidéos (.mp4) (Phase 2)")
+def main(username, collect, download):
+    """
+    🚀 ReelGrabber: Grab ALL Instagram Reels in 1 Command – Firefox Local, No Login
+    """
+    if not collect and not download:
+        click.echo("⚠️ Spécifie une action : --collect ou --download (ou les deux).")
+        return
+
+    if collect:
+        click.echo(f"🔍 Phase 1 : Collecte des liens pour @{username}")
+        # On peut passer max_reels ici si besoin, par défaut 100
+        collect_reels(username)
+    
+    if download:
+        click.echo(f"📥 Phase 2 : Téléchargement des vidéos pour @{username}")
+        click.echo("🚧 Bientôt disponible (Priorité 1.2) !")
+        # pull_reels(username) ou similaire
+        pass
+
+if __name__ == "__main__":
+    main()
