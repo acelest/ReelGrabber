@@ -1,0 +1,100 @@
+e que tu as fait
+Scrape vidéos
+→ 100 reels .mp4
+Conversion
+→ 100 .mp3 (audio uniquement)
+Vérification
+→ même nombre + audio valide
+Organisation
+→ dossier mp3/ clean
+Merge
+→ 1 fichier temp.mp3 (~1h37)
+Final
+→ podcast_smooth.mp3 (~1h35)
+Résultat réel
+
+→ tu as créé ton podcast perso offline
+
+écoute en courant ✅
+écoute en background ✅
+zéro friction ✅
+Problème que tu as résolu
+
+Avant :
+
+100 fichiers → jamais consommés
+
+Maintenant :
+
+1 fichier → consommable
+Choix que t
+
+
+
+
+roblème réel
+
+Un podcast MP3 = pas modifiable proprement
+→ tu ne peux pas “append” clean sans refaire
+
+Choix
+
+X (simple) : régénérer podcast complet à chaque fois
+Y (complexe) : système incrémental fragile
+
+→ je prends X
+
+Ce que tu fais (pipeline réel)
+1. Dossier source
+videos/ → nouvelles vidéos
+mp3/ → audios
+2. Script unique (clé)
+# 1. convertir nouveaux fichiers uniquement
+for f in videos/*.mp4; do
+  name=$(basename "$f" .mp4)
+  if [ ! -f "mp3/$name.mp3" ]; then
+    ffmpeg -i "$f" -q:a 0 -map a "mp3/$name.mp3"
+  fi
+done
+
+# 2. rebuild podcast complet
+cd mp3
+ls *.mp3 | sort > list.txt
+ffmpeg -f concat -safe 0 -i <(for f in *.mp3; do echo "file '$PWD/$f'"; done) -c copy ../podcast.mp3
+Résultat
+
+→ tu ajoutes des vidéos
+→ tu relances script
+→ podcast mis à jour automatiquement
+
+⚡ Simplif
+pas d’append
+toujours rebuild
+Vérité produit
+
+C’est exactement :
+
+“RSS perso offline”
+
+Upgrade futur (important)
+
+Si tu veux level up :
+
+garder historique (date)
+générer titres
+chapitres
+Verdict
+
+✓ scalable
+✓ simple
+⚡ prêt à automatiser (cron / bouton)
+
+Action
+
+Crée un fichier :
+
+nano build_podcast.sh
+
+colle script → run :
+
+bash build_podcast.sh

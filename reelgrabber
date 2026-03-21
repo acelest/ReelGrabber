@@ -8,32 +8,78 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "src"))
 
 try:
     from reelgrabber.grabber import collect_reels
+    from reelgrabber.downloader import download_reels
+    from reelgrabber.podcast import build_podcast
+    from reelgrabber.exporter import export_to_csv
+    import yaml
 except ImportError as e:
     click.echo(f"❌ Erreur d'import: {e}")
     sys.exit(1)
 
 @click.command()
-@click.argument("username")
-@click.option("--collect", is_flag=True, help="Collecter les liens des reels (Phase 1)")
-@click.option("--download", is_flag=True, help="Télécharger les vidéos (.mp4) (Phase 2)")
-def main(username, collect, download):
+@click.argument("username", required=False)
+@click.option("--all", "do_all", is_flag=True, help="Process all enabled creators from creators.yaml")
+@click.option("--collect", is_flag=True, help="Index all reels from the creator (metadata only)")
+@click.option("--download", is_flag=True, help="Download high-quality .mp4 videos")
+@click.option("--update", is_flag=True, help="Only download new reels (check for duplicates)")
+@click.option("--build-podcast", "do_build_podcast", is_flag=True, help="Convert to audio and build the podcast machine")
+@click.option("--export", type=click.Choice(['csv']), help="Export metadata to a file (e.g., csv)")
+@click.option("--last", type=int, help="Limit to the last N reels")
+@click.option("--first", type=int, help="Limit to the first N reels")
+def main(username, do_all, collect, download, update, do_build_podcast, export, last, first):
     """
-    🚀 ReelGrabber: Grab ALL Instagram Reels in 1 Command – Firefox Local, No Login
+    🚀 ReelGrabber: Turn Instagram Reels into a Podcast you can actually consume.
+    
+    FREE: Limit 20 reels.
+    PRO: Unlimited + Podcast Machine. (Set REELGRABBER_PRO=1 to activate)
     """
-    if not collect and not download:
-        click.echo("⚠️ Spécifie une action : --collect ou --download (ou les deux).")
+    if not (collect or download or update or do_build_podcast or export):
+        click.echo("⚠️  Choose an action: --collect, --download, --update, --build-podcast, or --export.")
         return
 
-    if collect:
-        click.echo(f"🔍 Phase 1 : Collecte des liens pour @{username}")
-        # On peut passer max_reels ici si besoin, par défaut 100
-        collect_reels(username)
-    
-    if download:
-        click.echo(f"📥 Phase 2 : Téléchargement des vidéos pour @{username}")
-        click.echo("🚧 Bientôt disponible (Priorité 1.2) !")
-        # pull_reels(username) ou similaire
-        pass
+    usernames = []
+    if do_all:
+        config_path = os.path.join(os.path.dirname(__file__), "creators.yaml")
+        if os.path.exists(config_path):
+            with open(config_path, 'r') as f:
+                config = yaml.safe_load(f)
+                creators = config.get("creators", {})
+                usernames = [u for u, data in creators.items() if data.get("enabled", True)]
+        if not usernames:
+            click.echo("⚠️  No enabled creators found in creators.yaml.")
+            return
+    elif username:
+        usernames = [username]
+    else:
+        click.echo("⚠️  Specify a USERNAME or use --all.")
+        return
+
+    for user in usernames:
+        click.echo(f"\n--- Processing @{user} ---")
+        if collect:
+            click.echo(f"🔍 Indexing reels for @{user}...")
+            collect_reels(user)
+        
+        if download or update:
+            # Check for PRO status
+            IS_PRO = os.getenv("REELGRABBER_PRO") == "1"
+            
+            if update and not IS_PRO:
+                click.echo(f"⚠️  Mode PRO REQUIS pour l'update automatique de @{user}.")
+                continue
+
+            action_verb = "Updating" if update else "Downloading"
+            click.echo(f"📥 {action_verb} videos for @{user}...")
+            download_reels(user, last=last, first=first)
+        
+        if do_build_podcast:
+            click.echo(f"🎵 Building your offline podcast for @{user}...")
+            build_podcast(user)
+            click.echo(f"✨ Done! Your podcast is ready in data/{user}/podcast.mp3")
+        
+        if export == "csv":
+            click.echo(f"📊 Exporting reels for @{user} to CSV...")
+            export_to_csv(user)
 
 if __name__ == "__main__":
     main()

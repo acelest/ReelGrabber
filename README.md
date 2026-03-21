@@ -1,47 +1,36 @@
 # ReelGrabber 🚀
 
-**Grab ALL Instagram Reels in 1 Command – Firefox Local, No Login**
+**Turn Instagram Reels into a Podcast you can actually consume.**
 
-$ reelgrab leoballar --collect
-$ reelgrab leoballar --download
+> "Stop scrolling and start listening. Build your own curiosity-driven podcast for your morning runs."
 
-## 🎯 Liste exhaustive features (Priorités)
+ReelGrabber downloads reels from your favorite creators, converts them to audio, and builds a clean podcast file for your runs, commutes, or sessions.
 
-### PRIORITÉ 1 : MVP FREE (4h code)
-1. `reelgrab leoballar --collect` → `data/leoballar/reels.json`
-2. `reelgrab leoballar --download` → `videos/leoballar/*.mp4`
-3. Multi-créateurs `creators.yaml`
-4. Anti-doublons shortcode
-5. Firefox local sessions
+$ reelgrab leoballar --update
+$ reelgrab leoballar --build-podcast
 
-### PRIORITÉ 2 : Value FREE
-6. `--update` nouveaux seulement
-7. `--export csv` Excel liens
-8. `--last 20` / `--first 20`
+## 🏃‍♂️ Use Case: The Deep Learner
+1. **Index** a creator you learn from (e.g., fitness, coding, philosophy).
+2. **Download** their latest reels.
+3. **Build Podcast**: ReelGrabber merges them into one 15-minute audio track.
+4. **Listen** while running or driving. **Zero dopamine scroll, 100% value.**
 
-### PRIORITÉ 3 : PREMIUM €19
-9. Titres parfaits (caption snippet)
-10. Playlist smooth transitions (FFmpeg)
-11. Multi-créateurs illimité
-12. Reels illimité (99+)
+## 🎯 Free vs PRO
 
-### PRIORITÉ 4 : Croissance
-13. Dashboard HTML stats
-14. Filtres CSV (vues >10k)
-15. Cron auto-update
-16. GUI simple drag-drop
+| Feature | FREE | PRO (€5) |
+|---------|------|----------|
+| Creators | 1 | **Unlimited** |
+| Reels max | 20 | **Unlimited** |
+| Auto-Update | ❌ | **✅** |
+| Podcast Engine| ❌ | **✅** |
 
-## FREE vs PREMIUM
-| Feature | FREE | PREMIUM €19 |
-|---------|------|-------------|
-| Reels max | 50 | **Illimité** |
-| Update nouveaux | ❌ | **✅** |
-| Titres parfaits | ❌ | **✅** |
-| Playlist transitions | ❌ | **✅** |
-| Multi-creators | 2 | **10+** |
-| Selection N | ❌ | **✅** |
+> **PRO Hook**: Get the full experience. No limits, auto-updates.
 
-> **Conversion pitch**: "50 reels OK ? PRO = tes 400+ reels + playlists"
+## 🏃‍♂️ Use Case: The Deep Learner
+1. **Index** a creator.
+2. **Download** their latest reels (Limit: 20).
+3. **Build Podcast**: PRO users can build the podcast machine.
+4. **Listen** while running. **Zero dopamine scroll, 100% value.**
 
 ## 📦 Setup
 ```bash
@@ -52,8 +41,17 @@ playwright install firefox
 ./reelgrabber leoballar --collect
 ```
 
-## 📈 Marketing
-1. GitHub Pages SEO
-2. Reddit r/Python
-3. X/Twitter
-4. Gumroad setup (PRO €19)
+## 🚀 Why ReelGrabber?
+* **Better UX**: Pause, rewind, and skip easily (unlike Instagram's player).
+* **Save Storage**: Audio is 10x smaller than video.
+* **Focus**: Listen while running or driving.
+* **Offline**: Perfect for planes, subways, or areas with bad signal.
+
+## 📈 Marketing Strategy
+1. **Reddit**: Post to r/selfhosted, r/productivity, r/SideProject.
+   - *Hook*: "I built a tool that turns reels into podcasts for my runs."
+2. **X/Twitter**: Target "Deep Learning" and "Solopreneur" niches.
+3. **Gumroad**: Simple €9 one-time payment for the PRO features.
+
+---
+> **Pitch**: "Stop wasting time on the 'Explore' tab. Curate your own audio feed."

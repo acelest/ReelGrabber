@@ -9,6 +9,22 @@ def collect_reels(username, max_reels=100):
     Utilise Playwright avec un profil Firefox persistant.
     """
     data_dir = os.path.join("data", username)
+    
+    # Check for PRO status (hardcoded for now as per user request)
+    IS_PRO = os.getenv("REELGRABBER_PRO") == "1"
+    
+    # Multi-creator limit (FREE = 1)
+    if not IS_PRO:
+        root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        data_parent = os.path.join(root_dir, "data")
+        if os.path.exists(data_parent):
+            existing_creators = [d for d in os.listdir(data_parent) if os.path.isdir(os.path.join(data_parent, d))]
+            # We allow collection if we are updating an existing creator or if it's the first one
+            if len(existing_creators) >= 1 and username not in existing_creators:
+                print(f"⚠️  Mode FREE : Limité à 1 seul créateur (tu as déjà {existing_creators}).")
+                print("👉 Passe en PRO (€5) pour débloquer les créateurs illimités !")
+                return
+
     os.makedirs(data_dir, exist_ok=True)
     json_path = os.path.join(data_dir, "reels.json")
     
