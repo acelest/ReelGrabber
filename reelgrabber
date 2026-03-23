@@ -19,6 +19,7 @@ try:
     from reelgrabber.podcast import build_podcast
     from reelgrabber.exporter import export_to_csv
     from reelgrabber.auth import login_instagram
+    from reelgrabber.license import activate as activate_license, get_status
     import yaml
 except ImportError as e:
     click.echo(f"Import error: {e}")
@@ -29,6 +30,8 @@ except ImportError as e:
 @click.version_option(__version__)
 @click.argument("username", required=False)
 @click.option("--all", "do_all", is_flag=True, help="Process all enabled creators from creators.yaml")
+@click.option("--activate", "license_key", default=None, help="Activate PRO with your Gumroad license key")
+@click.option("--status", "show_status", is_flag=True, help="Show current license status")
 @click.option("--login", "do_login", is_flag=True, help="Log in to Instagram (opens browser window)")
 @click.option("--collect", is_flag=True, help="Index all reels from the creator")
 @click.option("--download", is_flag=True, help="Download .mp4 videos")
@@ -42,8 +45,8 @@ except ImportError as e:
 @click.option("--title", type=str, help="[PRO] Podcast title (ID3 tag)")
 @click.option("--artist", type=str, help="[PRO] Artist name (ID3 tag)")
 @click.option("--album", type=str, help="[PRO] Album name (ID3 tag)")
-def main(username, do_all, do_login, collect, download, update, do_build_podcast,
-         split, cover, export, last, first, title, artist, album):
+def main(username, do_all, license_key, show_status, do_login, collect, download, update,
+         do_build_podcast, split, cover, export, last, first, title, artist, album):
     browser = "firefox"
     """
     ReelGrabber — Turn Instagram Reels into audio you can actually consume.
@@ -63,8 +66,32 @@ def main(username, do_all, do_login, collect, download, update, do_build_podcast
     FREE: last 15 reels, 1 creator, download + audio + medley.
           Clean auto metadata (artist, cover from profile + badge).
     PRO:  unlimited reels & creators, custom metadata & cover, --update.
-          Activate: export REELGRABBER_PRO=1
+          Activate: ./reelgrabber --activate YOUR-LICENSE-KEY
     """
+    # --activate: verify and store Gumroad license key
+    if license_key:
+        click.echo(f"\n  🔑 Verifying license key...")
+        result = activate_license(license_key)
+        if result["success"]:
+            click.echo(f"  ✅ PRO activated! Welcome, {result['email']}")
+            click.echo(f"  Your license is stored in ~/.reelgrabber/config.json")
+            click.echo(f"  Run any command — PRO features are now unlocked.")
+        else:
+            click.echo(f"  ❌ Activation failed: {result['error']}")
+            click.echo(f"  Check your key at https://app.gumroad.com/library")
+        return
+
+    # --status: show current license info
+    if show_status:
+        status = get_status()
+        if status["tier"] == "pro":
+            src = "env var (REELGRABBER_PRO=1)" if status["source"] == "env" else f"license {status.get('key', '')} ({status.get('email', '')})"
+            click.echo(f"  ✅ PRO — activated via {src}")
+        else:
+            click.echo(f"  🔒 FREE tier")
+            click.echo(f"  Upgrade at https://gumroad.com/reelgrabber")
+        return
+
     # --login: standalone action, no username required
     if do_login:
         root_dir = os.path.dirname(os.path.abspath(__file__))
@@ -102,13 +129,14 @@ def main(username, do_all, do_login, collect, download, update, do_build_podcast
             click.echo(f"  🔍 Indexing reels...")
             collect_reels(user, browser=browser)
 
-        IS_PRO = os.getenv("REELGRABBER_PRO") == "1"
+        from reelgrabber.license import is_pro
+        IS_PRO = is_pro()
 
         if update:
             if not IS_PRO:
                 click.echo("  🔒 --update is a PRO feature.")
                 click.echo("  💳 Upgrade (€5): https://gumroad.com/reelgrabber")
-                click.echo("  Then run: export REELGRABBER_PRO=1")
+                click.echo("  Activate: ./reelgrabber --activate YOUR-LICENSE-KEY")
                 continue
             click.echo(f"  🔍 Collecting new reels...")
             collect_reels(user, browser=browser)

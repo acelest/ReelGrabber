@@ -64,10 +64,45 @@
 ## To do (pre-launch)
 
 - [ ] Demo video: 30s showing `--collect -> --build-podcast -> Apple Music/Lollypop`
-- [ ] Landing page (HTML/CSS, GitHub Pages)
 - [ ] Gumroad product page finalized (€5)
 - [ ] Reddit launch posts (r/selfhosted, r/productivity, r/marketing, r/automation)
 - [ ] Direct outreach: Reply to the r/automation "Excel links" thread with ReelGrabber solution
+
+### Analytics & tracking (PostHog)
+
+#### Web (done)
+- [x] `instrumentation-client.ts` — PostHog init (pageview + pageleave auto-captured)
+- [x] `page_viewed` with source detection (utm_source, ref, referrer: reddit/hn/google)
+- [x] `section_viewed` via IntersectionObserver (hero, problem, features, pricing, faq)
+- [x] `pricing_viewed` when pricing section enters viewport
+- [x] `hero_cta_clicked` on Try Free + Star GitHub + Get PRO buttons
+- [x] `github_clicked` on all GitHub links
+- [x] `gumroad_clicked` with location (pricing, cta_final)
+
+#### CLI (done)
+- [x] `src/reelgrabber/telemetry.py` — fire-and-forget PostHog wrapper, fails silently
+- [x] Persistent `user_id` UUID in `~/.reelgrabber/config.json` (cross-session CLI identity)
+- [x] `cli_collect_started` in grabber.py (tier, creator)
+- [x] `cli_free_limit_hit` in grabber.py + downloader.py (reason: creator_limit | reel_limit)
+- [x] `cli_podcast_built` in podcast.py (tier, mode: medley|split, reels_count)
+- [x] `telemetry.identify(email)` ready for Gumroad email bridge (future)
+
+### PRO activation flow
+
+#### Code (done)
+- [x] `src/reelgrabber/license.py` — Gumroad API verification + local storage
+- [x] `is_pro()` — remplace `REELGRABBER_PRO=1` dans grabber, downloader, podcast (env var reste override dev)
+- [x] `activate(license_key)` — vérifie via `https://api.gumroad.com/v2/licenses/verify`, stocke dans `~/.reelgrabber/config.json`
+- [x] `./reelgrabber --activate <key>` — commande d'activation utilisateur
+- [x] `./reelgrabber --status` — affiche le tier actuel
+- [x] PostHog `identify(email)` appelé automatiquement à l'activation → bridge web→CLI
+
+#### À faire (manuel)
+- [ ] **Créer le produit Gumroad** — prix €5, cocher "Generate a license key"
+- [ ] **Mettre le permalink Gumroad** dans `license.py` ligne `_GUMROAD_PRODUCT_PERMALINK`
+  - Ex: si l'URL Gumroad est `https://acelest.gumroad.com/l/reelgrabber` → permalink = `reelgrabber`
+- [ ] **Tester une vraie activation** avec une purchase de test Gumroad (0€ coupon)
+- [ ] **Webhook Gumroad** (optionnel) → ping PostHog avec email à chaque achat
 
 ## Recently completed
 

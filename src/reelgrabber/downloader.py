@@ -61,7 +61,8 @@ def download_reels(username, data_dir=None, reels_dir=None, last=None, first=Non
         print(f"  ⚠️  No reels found. Run --collect first.")
         return
 
-    IS_PRO = os.getenv("REELGRABBER_PRO") == "1"
+    from reelgrabber.license import is_pro  # noqa: PLC0415
+    IS_PRO = is_pro()
 
     if last:
         print(f"  🎯 Selecting last {last} reels (most recent).")

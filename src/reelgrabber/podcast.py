@@ -102,8 +102,8 @@ def build_podcast(username, videos_dir=None, audio_dir=None, split=False, custom
 
     os.makedirs(audio_dir, exist_ok=True)
 
-    # Check for PRO status (hardcoded for now as per user request)
-    IS_PRO = os.getenv("REELGRABBER_PRO") == "1"
+    from reelgrabber.license import is_pro  # noqa: PLC0415
+    IS_PRO = is_pro()
 
     if not os.path.exists(videos_dir):
         print(f"  Error: video folder {videos_dir} not found.")

@@ -111,8 +111,8 @@ def collect_reels(username, max_reels=500, browser="firefox"):
 
     data_dir = os.path.join("data", username)
 
-    # Check for PRO status (hardcoded for now as per user request)
-    IS_PRO = os.getenv("REELGRABBER_PRO") == "1"
+    from reelgrabber.license import is_pro  # noqa: PLC0415
+    IS_PRO = is_pro()
 
     capture("cli_collect_started", {"tier": "pro" if IS_PRO else "free", "creator": username})
 
