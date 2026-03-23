@@ -17,6 +17,16 @@
       <img src="https://img.shields.io/badge/Get%20PRO-$5%20one--time-ff0050?style=for-the-badge&logo=gumroad&logoColor=white" />
     </a>
   </p>
+  <p align="center">
+    <strong>Less than a coffee. Unlimited reels, unlimited creators, forever.</strong><br/>
+    <a href="https://reelgrabber.gumroad.com/l/reelgrabber-pro">→ reelgrabber.gumroad.com/l/reelgrabber-pro</a>
+  </p>
+</p>
+
+---
+
+<p align="center">
+  <img src="assets/cover.png" alt="ReelGrabber PRO" width="600" />
 </p>
 
 ---
