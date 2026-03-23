@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ReelGrabber — Stop Scrolling",
+  title: "ReelGrabber - Turn Reels into Podcasts",
   description: "Turn Instagram Reels into perfectly tagged, fully offline podcast albums. Zero distractions, 100% control.",
   keywords: "instagram reels download mp3, instagram to podcast CLI, offline audio, reels to mp3 converter, podcast creation tool",
   authors: [{ name: "Aubin D.", url: "https://github.com/acelest" }],
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "ReelGrabber — Stop Scrolling",
+    title: "ReelGrabber - Turn Reels into Podcasts",
     description: "Turn Instagram Reels into perfectly tagged, fully offline podcast albums. Zero distractions, 100% control.",
     url: "https://reelgrabber.dev",
     siteName: "ReelGrabber",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ReelGrabber — Stop Scrolling",
+    title: "ReelGrabber - Turn Reels into Podcasts",
     description: "Turn Instagram Reels into perfectly tagged, fully offline podcast albums. Zero distractions, 100% control.",
     images: ["/assets/og-image.png"],
     creator: "@acelestdev",
