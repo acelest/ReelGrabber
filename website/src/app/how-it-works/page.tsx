@@ -43,7 +43,7 @@ export default function HowItWorks() {
             How ReelGrabber Converts Instagram Reels to Podcast Albums
           </h1>
           <p className="text-xl text-white/80 leading-relaxed mb-16 font-light">
-            ReelGrabber is an open-source CLI tool that turns any Instagram creator's Reels into
+            ReelGrabber is an open-source CLI tool that turns any Instagram creator&apos;s Reels into
             a fully offline, perfectly tagged MP3 podcast — in a single command. No app, no cloud,
             no subscription. Just audio.
           </p>
@@ -78,26 +78,27 @@ export default function HowItWorks() {
             <ol className="space-y-6 text-white/80 text-lg leading-relaxed">
               <li>
                 <strong className="text-white">1. Collect</strong> — A headless Playwright browser
-                session scrolls the creator's <code className="bg-black/20 px-1.5 py-0.5 rounded font-mono text-sm">/reels/</code> page and extracts all
+                session scrolls the creator&apos;s <code className="bg-black/20 px-1.5 py-0.5 rounded font-mono text-sm">/reels/</code> page and extracts all
                 shortcodes. No API key required. Works with your existing Firefox profile.
+
                 <pre className="mt-3 bg-black/30 rounded-xl p-4 font-mono text-sm overflow-x-auto"><code>./reelgrabber leoballar --collect</code></pre>
               </li>
               <li>
                 <strong className="text-white">2. Download</strong> — <code className="bg-black/20 px-1.5 py-0.5 rounded font-mono text-sm">yt-dlp</code> fetches
-                each reel using the creator's CDN URL. ReelGrabber performs <strong>direct stream
+                each reel using the creator&apos;s CDN URL. ReelGrabber performs <strong>direct stream
                 extraction</strong> — the original AAC audio is preserved with zero re-compression.
                 <pre className="mt-3 bg-black/30 rounded-xl p-4 font-mono text-sm overflow-x-auto"><code>./reelgrabber leoballar --download</code></pre>
               </li>
               <li>
                 <strong className="text-white">3. Filter (you control)</strong> — Open the
                 <code className="bg-black/20 px-1.5 py-0.5 rounded font-mono text-sm mx-1">videos/leoballar/</code>
-                folder. Delete any reels you don't want — promotions, irrelevant content, anything.
+                folder. Delete any reels you don&apos;t want — promotions, irrelevant content, anything.
                 This is intentional. You curate your own feed.
               </li>
               <li>
                 <strong className="text-white">4. Build Podcast</strong> — <code className="bg-black/20 px-1.5 py-0.5 rounded font-mono text-sm">ffmpeg</code> converts
                 each MP4 to MP3, concatenates them into a medley, and embeds ID3v2 tags: artist
-                name, album title, track number, and cover art upscaled from the creator's profile
+                name, album title, track number, and cover art upscaled from the creator&apos;s profile
                 picture.
                 <pre className="mt-3 bg-black/30 rounded-xl p-4 font-mono text-sm overflow-x-auto"><code>./reelgrabber leoballar --build-podcast</code></pre>
               </li>

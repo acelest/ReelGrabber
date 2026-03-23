@@ -26,13 +26,9 @@
 ---
 
 <p align="center">
-  <img src="assets/cover.png" alt="ReelGrabber PRO" width="600" />
-</p>
-
-<p align="center">
-  <img src="assets/cover_aliabdaal.jpg" height="80" />
-  &nbsp;
-  <img src="assets/cover_defuentes.jpg" height="80" />
+  <img src="assets/cover_aliabdaal.jpg" height="120" style="border-radius:12px; margin:6px;" />
+  &nbsp;&nbsp;
+  <img src="assets/cover_defuentes.jpg" height="120" style="border-radius:12px; margin:6px;" />
 </p>
 
 ---
@@ -53,10 +49,10 @@ playwright install firefox
 ```
 
 ```bash
-./reelgrabber leoballar --collect
-./reelgrabber leoballar --download
-./reelgrabber leoballar --build-podcast
-# → data/leoballar/leoballar_medley.mp3
+./reelgrabber aliabdaal --collect
+./reelgrabber aliabdaal --download
+./reelgrabber aliabdaal --build-podcast
+# → data/aliabdaal/aliabdaal_medley.mp3
 ```
 
 > ReelGrabber uses your existing Firefox session. No passwords, no API keys.

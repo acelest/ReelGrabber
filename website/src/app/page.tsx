@@ -165,7 +165,7 @@ export default function Home() {
           <div className="text-center p-8 relative isolate">
             <div className="text-8xl text-white/10 absolute top-0 left-1/2 -translate-x-1/2 -z-10">2</div>
             <h4 className="text-2xl mb-4 text-white">Filter (You control it).</h4>
-            <p className="text-white/80 text-lg leading-relaxed">Open the folder. Delete the promotional or irrelevant videos you don't want.</p>
+            <p className="text-white/80 text-lg leading-relaxed">Open the folder. Delete the promotional or irrelevant videos you don&apos;t want.</p>
           </div>
           <div className="text-center p-8 relative isolate">
             <div className="text-8xl text-white/10 absolute top-0 left-1/2 -translate-x-1/2 -z-10">3</div>
@@ -179,10 +179,10 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
             <div className="w-full lg:w-[45%] text-left">
               <h2 className="text-4xl md:text-5xl lg:text-5xl tracking-tight text-white mb-6 uppercase leading-tight">
-                "Inspiration is everywhere."
+                &ldquo;Inspiration is everywhere.&rdquo;
               </h2>
               <p className="text-xl md:text-2xl text-white/70 leading-[1.6] mb-8 font-light">
-                The feed is designed to make you scroll. It's noise. 
+                The feed is designed to make you scroll. It&apos;s noise.
                 ReelGrabber pulls your favorite creators out of the slot machine so you can actually listen, understand, and learn.
               </p>
               <div className="inline-flex items-center gap-2 text-[#f97316] uppercase tracking-widest text-sm border-b border-[#f97316]/30 pb-1">
@@ -213,12 +213,6 @@ export default function Home() {
                 <img src="/assets/cover.png" className="w-full h-auto object-cover" alt="Custom Generated Cover Art" />
               </div>
               
-              {/* Tasteful shoutout to Leo */}
-              <div className="mt-8 text-center lg:text-left flex justify-center lg:justify-start w-full lg:w-96 lg:pl-2">
-                <a href="https://www.instagram.com/leoballar/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-white px-6 py-3 rounded-xl text-black font-bold text-lg hover:scale-105 transition-all shadow-xl">
-                  <Instagram className="w-5 h-5 flex-shrink-0" /> @leoballar
-                </a>
-              </div>
             </div>
 
             <div className="w-full lg:w-[45%] text-left lg:text-right">
@@ -288,7 +282,7 @@ export default function Home() {
                 <Sparkles className="w-8 h-8" />
               </div>
               <h3 className="text-3xl mb-4 text-white">Custom Cover Art</h3>
-              <p className="text-white/80 text-xl leading-[1.6]">By default, we automatically upscale the creator's profile picture. PRO users can inject custom cover art via <code>--cover</code> for the ultimate editorial album feel.</p>
+              <p className="text-white/80 text-xl leading-[1.6]">By default, we automatically upscale the creator&apos;s profile picture. PRO users can inject custom cover art via <code>--cover</code> for the ultimate editorial album feel.</p>
             </div>
           </div>
 
@@ -421,7 +415,7 @@ export default function Home() {
                 { q: "Is it legal to download Instagram Reels?", a: "ReelGrabber is for personal, offline use only — like saving a webpage for later. It's your personal audio library, not for redistribution. Same model as yt-dlp, Downie, or Permute." },
                 { q: "Will Instagram ban my account?", a: "ReelGrabber uses your existing browser session and human-like behavior. It's no different from manually browsing Instagram. Used normally, the risk is minimal." },
                 { q: "What audio quality does ReelGrabber produce?", a: "ReelGrabber performs direct stream extraction — the original AAC audio from Instagram's CDN is preserved with zero re-compression loss. You get 100% of the original quality." },
-                { q: "Can I use my own cover art?", a: "PRO users can inject custom cover art via the --cover flag. FREE users get the creator's profile picture automatically upscaled and embedded." },
+                { q: "Can I use my own cover art?", a: "PRO users can inject custom cover art via the --cover flag. FREE users get the creator&apos;s profile picture automatically upscaled and embedded." },
                 { q: "How do I upgrade to PRO?", a: "Buy PRO on Gumroad ($5 one-time)." }
               ].map((faq, idx) => (
                 <details key={idx} className="group bg-white/5 border border-white/10 rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
@@ -462,8 +456,8 @@ export default function Home() {
               <div className="p-4 font-mono text-xs sm:text-sm leading-[2] text-white/80 break-all">
                 <span className="text-[#f97316]">$</span> git clone https://github.com/acelest/ReelGrabber.git<br/>
                 <span className="text-[#f97316]">$</span> pip install -r requirements.txt<br/>
-                <span className="text-[#f97316]">$</span> ./reelgrabber leoballar --collect --download --build-podcast<br/>
-                <span className="text-[#27c93f]">✅ leoballar_medley.mp3 — ready to listen.</span>
+                <span className="text-[#f97316]">$</span> ./reelgrabber aliabdaal --collect --download --build-podcast<br/>
+                <span className="text-[#27c93f]">✅ aliabdaal_medley.mp3 — ready to listen.</span>
               </div>
             </div>
 

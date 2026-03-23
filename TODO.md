@@ -43,7 +43,6 @@
 - [x] Medley tagged with ID3: artist, album, title, cover art embedded
 - [x] Custom metadata: `--title`, `--artist`, `--album` (PRO only)
 - [x] FREE users who pass custom metadata get a clear message + auto fallback
-- [x] **Competitive Research**: `--export csv` validated for marketing/automation workflows (Excel-ready) ✅
 
 ### CI/CD & Delivery
 - [x] Packaging Python officiel via `pyproject.toml` (installation `pip install .`)
