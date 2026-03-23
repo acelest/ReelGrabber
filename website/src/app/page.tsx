@@ -127,7 +127,7 @@ export default function Home() {
             
             {/* Trust Signal */}
             <div className="flex flex-wrap justify-center items-center gap-2 md:gap-4 text-white/50 text-xs md:text-sm tracking-[0.1em] uppercase font-light translate-y-2 text-center">
-              <a href="https://gumroad.com/reelgrabber" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors group">
+              <a href="https://reelgrabber.gumroad.com/l/reelgrabber-pro" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors group">
                 <img src="/assets/gumroad.png" className="w-5 h-5 object-contain opacity-90 scale-125 transition-transform group-hover:scale-150" alt="Gumroad" />
                 Secured by Gumroad
               </a>
@@ -398,7 +398,7 @@ export default function Home() {
             <div className="relative flex-1 group">
               <div className="absolute -inset-[2px] bg-gradient-to-r from-yellow-400 via-[#f97316] to-pink-500 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <Link
-                href="https://gumroad.com/reelgrabber"
+                href="https://reelgrabber.gumroad.com/l/reelgrabber-pro"
                 onClick={() => { posthog.capture('hero_cta_clicked', { button: 'get_pro' }); posthog.capture('gumroad_clicked', { location: 'pricing' }); }}
                 className="relative flex flex-col items-center justify-center gap-1 bg-[#f97316] hover:bg-[#ea6c0a] active:scale-95 transition-all px-6 py-5 rounded-2xl w-full h-full"
               >
@@ -481,7 +481,7 @@ export default function Home() {
               <div className="relative flex-1 group">
                 <div className="absolute -inset-[2px] bg-gradient-to-r from-yellow-400 via-[#f97316] to-pink-500 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <Link
-                  href="https://gumroad.com/reelgrabber"
+                  href="https://reelgrabber.gumroad.com/l/reelgrabber-pro"
                   onClick={() => posthog.capture('gumroad_clicked', { location: 'cta_final' })}
                   className="relative flex items-center justify-center gap-2 bg-black text-white hover:bg-zinc-900 font-black px-6 py-4 rounded-xl w-full transition-all text-base border border-white/10 group-hover:border-transparent"
                 >
@@ -509,7 +509,7 @@ export default function Home() {
 
         {/* Icon links — icons only on mobile, icons + text on desktop */}
         <div className="flex items-center gap-6 md:gap-8">
-          <a href="https://gumroad.com/reelgrabber" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-white/50 hover:text-[#f97316] transition-colors" aria-label="Gumroad">
+          <a href="https://reelgrabber.gumroad.com/l/reelgrabber-pro" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-white/50 hover:text-[#f97316] transition-colors" aria-label="Gumroad">
             <img src="/assets/gumroad.png" className="w-5 h-5 object-contain opacity-70 hover:opacity-100 transition-opacity" alt="Gumroad" />
             <span className="hidden md:inline text-sm font-medium">Gumroad</span>
           </a>

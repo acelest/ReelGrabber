@@ -54,7 +54,7 @@ playwright install firefox
 |------|-------|-------|---------|
 | **yt-dlp** | `brew install yt-dlp` | `sudo apt install yt-dlp` | `winget install yt-dlp` |
 | **ffmpeg** | `brew install ffmpeg` | `sudo apt install ffmpeg` | `choco install ffmpeg` |
-| **Firefox** | [firefox.com](https://firefox.com) | [firefox.com](https://firefox.com) | [firefox.com](https://firefox.com) |
+| **Firefox** | [Download](https://download.mozilla.org/?product=firefox-latest-ssl&os=osx&lang=en-US) | [Download](https://download.mozilla.org/?product=firefox-latest-ssl&os=linux64&lang=en-US) | [Download](https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=en-US) |
 
 ---
 
@@ -123,4 +123,4 @@ ReelGrabber pulls your favorite creators out of the feed and puts them in your p
 ## Support
 
 - Bug? [Open an issue](https://github.com/acelest/ReelGrabber/issues)
-- PRO license: [reelgrabber.gumroad.com/l/reelgrabber-pro](https://reelgrabber.gumroad.com/l/reelgrabber-pro)
+- PRO: [reelgrabber.gumroad.com/l/reelgrabber-pro](https://reelgrabber.gumroad.com/l/reelgrabber-pro)
