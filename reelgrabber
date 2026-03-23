@@ -13,6 +13,7 @@ import click
 sys.path.append(os.path.join(os.path.dirname(__file__), "src"))
 
 try:
+    from reelgrabber import __version__
     from reelgrabber.grabber import collect_reels
     from reelgrabber.downloader import download_reels
     from reelgrabber.podcast import build_podcast
@@ -25,6 +26,7 @@ except ImportError as e:
 
 
 @click.command()
+@click.version_option(__version__)
 @click.argument("username", required=False)
 @click.option("--all", "do_all", is_flag=True, help="Process all enabled creators from creators.yaml")
 @click.option("--login", "do_login", is_flag=True, help="Log in to Instagram (opens browser window)")

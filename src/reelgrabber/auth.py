@@ -108,7 +108,6 @@ def load_system_cookies(browser="firefox"):
     try:
         cj = browser_cookie3.firefox(domain_name=".instagram.com")
     except PermissionError:
-    except PermissionError:
         print(f"  Error: cannot read Firefox cookies — is Firefox still running?")
         if _OS == "Linux":
             print("  Close Firefox or try: cp ~/.mozilla/firefox/*.default-release/cookies.sqlite /tmp/")

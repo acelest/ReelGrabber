@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reelgrabber"
+version = "1.0.0"
+authors = [
+  { name="acelest", email="contact@acelest.dev" },
+]
+description = "Turn Instagram Reels into audio you can actually consume (Pocket for Reels)."
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "click",
+    "browser-cookie3",
+    "playwright",
+    "Pillow",
+    "PyYAML",
+    "yt-dlp",
+]
+
+[project.scripts]
+reelgrabber = "reelgrabber:main"
+
+[tool.setuptools.package-data]
+"*" = ["*.*"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["reelgrabber*"]
