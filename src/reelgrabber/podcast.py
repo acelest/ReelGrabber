@@ -89,6 +89,8 @@ def apply_branding(image_path, output_path):
 def build_podcast(username, videos_dir=None, audio_dir=None, split=False, custom_cover=None,
                    custom_title=None, custom_artist=None, custom_album=None):
     """Convert .mp4 videos to MP3. Medley mode (single file) or split mode (individual files)."""
+    from reelgrabber.telemetry import capture  # noqa: PLC0415
+
     # Check ffmpeg is available
     if not check_ffmpeg():
         return
@@ -324,6 +326,12 @@ def build_podcast(username, videos_dir=None, audio_dir=None, split=False, custom
         playlist = os.path.join(audio_dir, "playlist.txt")
         if os.path.exists(playlist):
             os.remove(playlist)
+
+    capture("cli_podcast_built", {
+        "tier": "pro" if IS_PRO else "free",
+        "mode": "split" if split else "medley",
+        "reels_count": len(mp3_files),
+    })
 
     # Open the output folder so user can grab the file
     output_dir = os.path.dirname(podcast_file)

@@ -36,6 +36,8 @@ def _try_refresh_cookies(browser, cookies_file):
 
 def download_reels(username, data_dir=None, reels_dir=None, last=None, first=None, browser="firefox"):
     """Download .mp4 videos for a given username based on the indexed reels.json."""
+    from reelgrabber.telemetry import capture  # noqa: PLC0415
+
     # Check yt-dlp is available
     if not check_ytdlp():
         return
@@ -92,6 +94,7 @@ def download_reels(username, data_dir=None, reels_dir=None, last=None, first=Non
                 print(f"  🔒 FREE plan: 1 creator max (you already have: {existing_creators}).")
                 print("  💳 Upgrade to PRO (€5): https://gumroad.com/reelgrabber")
                 print("  Then run: export REELGRABBER_PRO=1")
+                capture("cli_free_limit_hit", {"reason": "creator_limit", "tier": "free"})
                 return
 
     # Reels limit (FREE = 15)
@@ -99,6 +102,7 @@ def download_reels(username, data_dir=None, reels_dir=None, last=None, first=Non
         print(f"  🔒 FREE plan: 15 reels max.")
         print("  💳 Upgrade to PRO (€5): https://gumroad.com/reelgrabber")
         print("  Then run: export REELGRABBER_PRO=1")
+        capture("cli_free_limit_hit", {"reason": "reel_limit", "tier": "free", "reels_collected": len(reels)})
         to_download = to_download[:max(0, 15 - (len(reels) - len(to_download)))]
         if not to_download:
             print("  ✅ FREE limit reached — nothing new to download.")

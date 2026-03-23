@@ -107,11 +107,15 @@ def _collect_reels_scroll_fallback(page, reels, existing_reels, max_reels):
 
 def collect_reels(username, max_reels=500, browser="firefox"):
     """Collect reel links for a given Instagram username using a persistent browser profile."""
+    from reelgrabber.telemetry import capture  # noqa: PLC0415
+
     data_dir = os.path.join("data", username)
-    
+
     # Check for PRO status (hardcoded for now as per user request)
     IS_PRO = os.getenv("REELGRABBER_PRO") == "1"
-    
+
+    capture("cli_collect_started", {"tier": "pro" if IS_PRO else "free", "creator": username})
+
     # Multi-creator limit (FREE = 1)
     if not IS_PRO:
         root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -123,6 +127,7 @@ def collect_reels(username, max_reels=500, browser="firefox"):
                 print(f"  🔒 FREE plan: 1 creator max (you already have: {existing_creators}).")
                 print("  💳 Upgrade to PRO (€5): https://gumroad.com/reelgrabber")
                 print("  Then run: export REELGRABBER_PRO=1")
+                capture("cli_free_limit_hit", {"reason": "creator_limit", "tier": "free"})
                 return
 
     os.makedirs(data_dir, exist_ok=True)

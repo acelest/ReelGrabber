@@ -5,3 +5,4 @@ pyyaml
 pillow
 requests
 browser-cookie3
+posthog
