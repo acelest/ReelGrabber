@@ -25,6 +25,9 @@ jobs:
         pip install -r requirements.txt
         playwright install firefox --with-deps
         
+    - name: Install ffmpeg
+      run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
     - name: Test with pytest
       run: |
         python -m pytest src/tests/
