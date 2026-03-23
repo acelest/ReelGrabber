@@ -29,9 +29,15 @@
 - [x] Video-only flow (`--download` without build-podcast)
 
 ### Audio & metadata
-- [x] Split/album mode: individual tagged MP3s per reel (`--split`)
+- [x] Split/album mode: individual tagged MP3s per reel (`--split`, PRO only)
+- [x] FREE users get medley only — individual MP3s deleted after merge
 - [x] Podcast medley: merge all MP3s into one file (FREE & PRO)
-- [x] Auto cover: profile pic + badge overlay (FREE & PRO)
+- [x] Auto cover: profile pic upscaled to 500×500 min + ReelGrabber pill badge top-right (Apple Music style)
+- [x] Cover embedded as `attached_pic` stream with explicit disposition → works in Lollypop, VLC, Apple Music
+- [x] `album_artist` tag set → prevents cover bleed between artists in Lollypop/iTunes
+- [x] Genre = Podcast on medley
+- [x] Track number tag (`1/N`) on individual MP3s
+- [x] Apple Music-style filenames: `username - Reel 01.mp3`, `Reel 02.mp3`, etc.
 - [x] Custom cover: `--cover path/to/img` (PRO), badge always applied
 - [x] Custom badge: place `assets/badge.png`
 - [x] Clean auto metadata for ALL users: artist=creator name, album=creator Reels, title per track
@@ -39,11 +45,14 @@
 - [x] Medley tagged with ID3: artist, album, title, cover art embedded
 - [x] Custom metadata: `--title`, `--artist`, `--album` (PRO only)
 - [x] FREE users who pass custom metadata get a clear message + auto fallback
+- [x] **Competitive Research**: `--export csv` validated for marketing/automation workflows (Excel-ready) ✅
 
 ### UX & polish
 - [x] FREE upgrade messages: consistent, include `export REELGRABBER_PRO=1`
 - [x] All messages in English
-- [x] Unit tests: 12 passing (downloader limits, branding, FREE/PRO metadata, split/medley, export)
+- [x] Auto-open videos folder after `--download` (Linux xdg-open, macOS open, Windows explorer)
+- [x] Auto-open output folder after `--build-podcast`
+- [x] Unit tests: 16 passing (downloader limits, branding, FREE/PRO metadata, split/medley, export) ✅
 
 ---
 
@@ -52,16 +61,17 @@
 - [ ] Demo video: 30s showing `--collect -> --build-podcast -> Apple Music/Lollypop`
 - [ ] Landing page (HTML/CSS, GitHub Pages)
 - [ ] Gumroad product page finalized (€5)
-- [ ] Reddit launch posts (r/selfhosted, r/productivity)
+- [ ] Reddit launch posts (r/selfhosted, r/productivity, r/marketing, r/automation)
+- [ ] Direct outreach: Reply to the r/automation "Excel links" thread with ReelGrabber solution
 
 ## Recently completed
 
-- [x] `--last N` / `--first N` filtering for `--download`
-- [x] `--last N` / `--first N` filtering for `--export csv`
-- [x] `--update`: full pipeline — collect new reels → download missing → rebuild podcast (PRO, cron-ready)
-- [x] `--split` gated behind PRO (FREE gets medley only)
-- [x] Auto-venv detection: script re-execs with venv/bin/python3 if not already inside it
-- [x] Unit tests for filters and limits (15 tests passing)
+- [x] `--last N` / `--first N` filtering for `--download` & `--export csv`
+- [x] `--update`: full pipeline — collect new reels → download missing → rebuild podcast (PRO)
+- [x] FREE/PRO parity: individual MP3s deleted for FREE, kept for PRO ✅
+- [x] Badge placement fully proportional (ECHELLE_BADGE=15%)
+- [x] Crossfade 2s (triangular) between tracks in medley
+- [x] Full end-to-end CLI validation (16 tests passing) ✅
 
 ---
 

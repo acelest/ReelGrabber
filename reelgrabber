@@ -127,10 +127,6 @@ def main(username, do_all, do_login, collect, download, update, do_build_podcast
             click.echo(f"  🎵 Building audio...")
             build_podcast(user, split=split, custom_cover=cover,
                           custom_title=title, custom_artist=artist, custom_album=album)
-            if not split:
-                click.echo(f"  ✅ Podcast ready: data/{user}/{user}_medley.mp3")
-            else:
-                click.echo(f"  ✅ Split MP3s: data/{user}/audio/")
 
         if export == "csv":
             click.echo(f"  📄 Exporting to CSV...")

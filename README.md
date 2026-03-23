@@ -1,6 +1,8 @@
 # ReelGrabber
 
-**Turn Instagram Reels into audio you can actually consume.**
+> **"Your favorite creators. No feed. No algo. Just audio."**
+
+Listen to your favorite Instagram creators like a podcast, without the noise of the algorithm. No infinite scroll, no notifications, no distractions. Just the content from the people you actually chose.
 
 Download reels from any creator, get the videos or convert them to MP3 — split per reel (album mode) or merged into one podcast file (medley). Clean metadata and cover art included, even on the free tier.
 
@@ -77,10 +79,16 @@ If auto-import fails (rare — e.g., locked Firefox profile, Chrome keyring issu
 Every MP3 is properly tagged with:
 - **Artist** = creator's display name (from Instagram profile)
 - **Album** = "Creator Name Reels"
-- **Title** = "Creator Name - Reel 1", "Reel 2", etc.
-- **Cover art** = creator's profile picture with ReelGrabber badge
+- **Title** = "Reel 01", "Reel 02", etc. — clean Apple Music-style track names
+- **Track number** = `1/5`, `2/5`, etc.
+- **Genre** = Podcast
+- **Cover art** = creator's profile picture (500×500 min) with ReelGrabber badge (top-right pill, Apple Music style)
+- **Crossfade** = 2s smooth fade between tracks in the medley (triangular curve)
+- **Album artist** = creator name (prevents cover bleed between artists in Lollypop/iTunes)
 
 Works out of the box with Apple Music, Lollypop, VLC, any podcast app.
+
+After download and after podcast build, the output folder opens automatically so you can review or delete files before the next step.
 
 ## Free vs PRO
 
@@ -89,7 +97,8 @@ Works out of the box with Apple Music, Lollypop, VLC, any podcast app.
 | Creators | 1 | Unlimited |
 | Reels | Last 15 (auto) | Unlimited |
 | Video download | Yes | Yes |
-| Album mode (tagged MP3s) | No | **Yes** |
+| Individual MP3s kept after build | No | **Yes** |
+| Album mode (split, tagged MP3s) | No | **Yes** |
 | Podcast medley (merged) | Yes | Yes |
 | Auto cover (profile + badge) | Yes | Yes |
 | Auto metadata (artist, album) | Yes | Yes |

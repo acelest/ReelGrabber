@@ -3,7 +3,21 @@ import subprocess
 import json
 from PIL import Image, ImageDraw, ImageFont
 
+import platform
 from reelgrabber.deps import check_ffmpeg
+
+
+def _open_folder(path):
+    """Open folder in system file manager."""
+    try:
+        if platform.system() == "Darwin":
+            subprocess.Popen(["open", path])
+        elif platform.system() == "Windows":
+            subprocess.Popen(["explorer", os.path.abspath(path)])
+        else:
+            subprocess.Popen(["xdg-open", path])
+    except Exception:
+        pass
 
 def apply_branding(image_path, output_path):
     """Overlay a ReelGrabber badge on the profile picture. Uses assets/badge.png if present."""
@@ -16,38 +30,55 @@ def apply_branding(image_path, output_path):
             img = img.resize((500, 500), Image.Resampling.LANCZOS)
             size = 500
 
-        draw = ImageDraw.Draw(img, "RGBA")
+        # Proportional placement — no hardcoded pixel values
+        ECHELLE_BADGE = 0.15   # badge = 15% of image width
+        MARGE_POURCENT = 0.04  # 4% margin from edges
 
-        # Apple Music-style pill badge — top-right, semi-transparent dark
-        label = "● ReelGrabber"
-        font = ImageFont.load_default()
-        # Estimate text size (default font ~6px wide per char, 11px tall)
-        text_w = len(label) * 7
-        text_h = 13
-        pad_x, pad_y = 8, 5
-        pill_w = text_w + pad_x * 2
-        pill_h = text_h + pad_y * 2
-        margin = max(8, int(size * 0.016))  # ~8px on 500px cover
-        bx = size - pill_w - margin
-        by = margin
+        padding_x = int(size * MARGE_POURCENT)
+        padding_y = int(size * MARGE_POURCENT)
 
         custom_badge_path = os.path.join("assets", "badge.png")
         if os.path.exists(custom_badge_path):
             try:
-                badge_img = Image.open(custom_badge_path).convert("RGBA")
-                badge_img.thumbnail((pill_w, pill_h), Image.Resampling.LANCZOS)
-                img.paste(badge_img, (bx, by), badge_img)
+                badge = Image.open(custom_badge_path).convert("RGBA")
+                new_w = int(size * ECHELLE_BADGE)
+                ratio = badge.width / badge.height
+                new_h = int(new_w / ratio)
+                badge = badge.resize((new_w, new_h), Image.Resampling.LANCZOS)
+                pos_x = size - new_w - padding_x
+                pos_y = padding_y
+                img.paste(badge, (pos_x, pos_y), badge)
                 img.convert("RGB").save(output_path, "JPEG", quality=95)
                 return True
             except Exception as be:
                 print(f"  Warning: could not load custom badge: {be}")
 
+        # Fallback: draw proportional pill badge
+        draw = ImageDraw.Draw(img, "RGBA")
+        label = "● ReelGrabber"
+        pill_w = int(size * ECHELLE_BADGE * 1.6)  # wider than icon-only
+        pill_h = int(size * ECHELLE_BADGE * 0.45)
+        pos_x = size - pill_w - padding_x
+        pos_y = padding_y
+        radius = int(pill_h * 0.35)
+
         draw.rounded_rectangle(
-            [bx, by, bx + pill_w, by + pill_h],
-            radius=6,
+            [pos_x, pos_y, pos_x + pill_w, pos_y + pill_h],
+            radius=radius,
             fill=(0, 0, 0, 140)
         )
-        draw.text((bx + pad_x, by + pad_y), label, fill=(255, 255, 255, 255), font=font)
+        font_size = max(12, int(pill_h * 0.55))
+        try:
+            font = ImageFont.load_default(size=font_size)
+            bbox = font.getbbox(label)
+            text_w = bbox[2] - bbox[0]
+            text_h = bbox[3] - bbox[1]
+        except Exception:
+            font = ImageFont.load_default()
+            text_w, text_h = pill_w - 16, pill_h - 8
+        tx = pos_x + (pill_w - text_w) // 2
+        ty = pos_y + (pill_h - text_h) // 2
+        draw.text((tx, ty), label, fill=(255, 255, 255, 255), font=font)
 
         img.convert("RGB").save(output_path, "JPEG", quality=95)
         return True
@@ -173,6 +204,7 @@ def build_podcast(username, videos_dir=None, audio_dir=None, split=False, custom
                 "ffmpeg", "-i", mp3_path, "-i", cover_final,
                 "-map", "0:a", "-map", "1:0",
                 "-c:a", "copy", "-id3v2_version", "3",
+                "-disposition:v:0", "attached_pic",
                 *tag_args,
                 "-metadata:s:v", "title=Album cover",
                 "-metadata:s:v", "comment=Cover (front)",
@@ -197,37 +229,60 @@ def build_podcast(username, videos_dir=None, audio_dir=None, split=False, custom
 
     if split:
         print(f"  Album mode: {len(mp3_files)} tagged MP3s in {audio_dir}/")
+        _open_folder(audio_dir)
         return
 
-    # --- Merge all MP3s into one medley ---
-    print(f"  Merging {len(mp3_files)} files into podcast...")
+    # --- Merge all MP3s into one medley with crossfade ---
+    print(f"  Merging {len(mp3_files)} files into podcast (2s crossfade)...")
     podcast_file = os.path.join("data", username, f"{username}_medley.mp3")
 
-    list_file_path = os.path.join(audio_dir, "playlist.txt")
-    with open(list_file_path, 'w') as f:
-        for mp3 in mp3_files:
-            f.write(f"file '{os.path.abspath(mp3)}'\n")
-
-    concat_cmd = [
-        "ffmpeg", "-f", "concat", "-safe", "0",
-        "-i", list_file_path,
-        "-c", "copy", podcast_file, "-y", "-loglevel", "error"
-    ]
+    FADE = 2  # seconds crossfade between tracks
 
     try:
-        subprocess.run(concat_cmd, check=True)
+        if len(mp3_files) == 1:
+            # Single file — just copy
+            import shutil
+            shutil.copy2(mp3_files[0], podcast_file)
+        else:
+            # Build acrossfade filter chain dynamically
+            # [0][1]acrossfade=d=2[xf01];[xf01][2]acrossfade=d=2[xf12];...
+            inputs = []
+            for f in mp3_files:
+                inputs += ["-i", f]
+
+            filters = []
+            for i in range(len(mp3_files) - 1):
+                in_a = f"[xf{i-1}{i}]" if i > 0 else f"[{i}]"
+                in_b = f"[{i+1}]"
+                out = f"[xf{i}{i+1}]" if i < len(mp3_files) - 2 else ""
+                filters.append(f"{in_a}{in_b}acrossfade=d={FADE}:c1=tri:c2=tri{out}")
+
+            filter_complex = ";".join(filters)
+            fade_cmd = [
+                "ffmpeg", *inputs,
+                "-filter_complex", filter_complex,
+                "-q:a", "2",
+                podcast_file, "-y", "-loglevel", "error"
+            ]
+            result = subprocess.run(fade_cmd, check=False, capture_output=True, text=True)
+            if result.returncode != 0:
+                raise Exception(result.stderr)
+
         print(f"  Podcast created: {podcast_file}")
-    except Exception:
-        print(f"  Merge failed, retrying with re-encode...")
-        reencode_cmd = [
-            "ffmpeg", "-f", "concat", "-safe", "0",
-            "-i", list_file_path,
-            "-acodec", "libmp3lame", "-ab", "128k",
-            podcast_file, "-y", "-loglevel", "error"
-        ]
+    except Exception as e:
+        print(f"  Crossfade failed, falling back to plain concat... ({e})")
+        list_file_path = os.path.join(audio_dir, "playlist.txt")
+        with open(list_file_path, 'w') as f:
+            for mp3 in mp3_files:
+                f.write(f"file '{os.path.abspath(mp3)}'\n")
         try:
-            subprocess.run(reencode_cmd, check=True)
-            print(f"  Podcast created (re-encoded): {podcast_file}")
+            subprocess.run([
+                "ffmpeg", "-f", "concat", "-safe", "0",
+                "-i", list_file_path,
+                "-acodec", "libmp3lame", "-ab", "192k",
+                podcast_file, "-y", "-loglevel", "error"
+            ], check=True)
+            print(f"  Podcast created (no crossfade): {podcast_file}")
         except Exception as e2:
             print(f"  Error: {e2}")
             return
@@ -241,6 +296,7 @@ def build_podcast(username, videos_dir=None, audio_dir=None, split=False, custom
             "ffmpeg", "-i", podcast_file, "-i", cover_final,
             "-map", "0:0", "-map", "1:0",
             "-c", "copy", "-id3v2_version", "3",
+            "-disposition:v:0", "attached_pic",
             "-metadata", f"title={medley_title}",
             "-metadata", f"artist={tag_artist}",
             "-metadata", f"album_artist={tag_artist}",
@@ -259,3 +315,17 @@ def build_podcast(username, videos_dir=None, audio_dir=None, split=False, custom
             print(f"  Warning: tagging failed: {e}")
             if os.path.exists(temp_file):
                 os.remove(temp_file)
+
+    # FREE: delete individual MP3s — medley only
+    if not IS_PRO:
+        for f in mp3_files:
+            if os.path.exists(f):
+                os.remove(f)
+        playlist = os.path.join(audio_dir, "playlist.txt")
+        if os.path.exists(playlist):
+            os.remove(playlist)
+
+    # Open the output folder so user can grab the file
+    output_dir = os.path.dirname(podcast_file)
+    _open_folder(output_dir)
+    print(f"  ✅ Podcast ready: {podcast_file}")

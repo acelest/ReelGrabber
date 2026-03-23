@@ -1,2 +1,0 @@
-file '/home/acelestdev/Saas/ReelGrabber/data/leoballar/audio/leoballar_r001_DNBevgPoSsT.mp3'
-file '/home/acelestdev/Saas/ReelGrabber/data/leoballar/audio/leoballar_r002_DOBtyUbCDdo.mp3'
