@@ -13,7 +13,7 @@ git clone https://github.com/acelest/ReelGrabber
 cd ReelGrabber
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
-playwright install firefox   # or: playwright install chromium
+playwright install firefox
 ```
 
 > **Note:** The `./reelgrabber` script auto-detects the local `venv/` and uses it automatically. No need to activate it manually each time.
@@ -24,21 +24,20 @@ playwright install firefox   # or: playwright install chromium
 |------------|-------|-------|---------|
 | **yt-dlp** | `brew install yt-dlp` | `pip install yt-dlp` | `pip install yt-dlp` |
 | **ffmpeg** | `brew install ffmpeg` | `sudo apt install ffmpeg` | `choco install ffmpeg` |
-| **Browser** | Firefox or Chrome | Firefox or Chrome | Firefox or Chrome |
+| **Browser** | Firefox | Firefox | Firefox |
 
 ReelGrabber checks for missing dependencies at startup and tells you exactly what to install.
 
 ## Prerequisite: be logged in to Instagram
 
-ReelGrabber uses your existing browser session. Just make sure you're logged in to Instagram in Firefox or Chrome — that's it.
+ReelGrabber uses your existing browser session. Just make sure you're logged in to Instagram in Firefox — that's it.
 
 When you run `--collect`, ReelGrabber automatically imports your cookies. No extra setup.
 
-If auto-import fails (rare — e.g., locked Firefox profile, Chrome keyring issue, 2FA challenge), use the manual fallback:
+If auto-import fails (rare — e.g., locked Firefox profile, 2FA challenge), use the manual fallback:
 
 ```bash
-./reelgrabber --login                      # Firefox (default)
-./reelgrabber --login --browser chrome     # Chrome
+./reelgrabber --login
 ```
 
 ### Auth details

@@ -17,7 +17,7 @@ try:
     from reelgrabber.downloader import download_reels
     from reelgrabber.podcast import build_podcast
     from reelgrabber.exporter import export_to_csv
-    from reelgrabber.auth import login_instagram, SUPPORTED_BROWSERS
+    from reelgrabber.auth import login_instagram
     import yaml
 except ImportError as e:
     click.echo(f"Import error: {e}")
@@ -40,10 +40,9 @@ except ImportError as e:
 @click.option("--title", type=str, help="[PRO] Podcast title (ID3 tag)")
 @click.option("--artist", type=str, help="[PRO] Artist name (ID3 tag)")
 @click.option("--album", type=str, help="[PRO] Album name (ID3 tag)")
-@click.option("--browser", type=click.Choice(SUPPORTED_BROWSERS), default="firefox",
-              show_default=True, help="Browser to use for Instagram session")
 def main(username, do_all, do_login, collect, download, update, do_build_podcast,
-         split, cover, export, last, first, title, artist, album, browser):
+         split, cover, export, last, first, title, artist, album):
+    browser = "firefox"
     """
     ReelGrabber — Turn Instagram Reels into audio you can actually consume.
 
@@ -69,7 +68,7 @@ def main(username, do_all, do_login, collect, download, update, do_build_podcast
         root_dir = os.path.dirname(os.path.abspath(__file__))
         success = login_instagram(browser=browser, root_dir=root_dir)
         if success:
-            click.echo(f"\n  ✅ Logged in! Now run: ./reelgrabber <username> --collect --browser {browser}")
+            click.echo(f"\n  ✅ Logged in! Now run: ./reelgrabber <username> --collect")
         return
 
     if not (collect or download or update or do_build_podcast or export):

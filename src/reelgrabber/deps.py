@@ -21,16 +21,13 @@ def _install_hint_ytdlp():
     return "  Install it: pip install yt-dlp  (or sudo apt install yt-dlp)"
 
 
-def _install_hint_browser(browser):
-    if browser == "chrome":
-        hint = "Make sure Google Chrome is installed, then run: playwright install chromium"
+def _install_hint_browser(browser="firefox"):
+    if _OS == "Darwin":
+        hint = "Make sure Firefox is closed, then run: playwright install firefox"
+    elif _OS == "Windows":
+        hint = "Close Firefox completely, then run: playwright install firefox"
     else:
-        if _OS == "Darwin":
-            hint = "Make sure Firefox is closed, then run: playwright install firefox"
-        elif _OS == "Windows":
-            hint = "Close Firefox completely, then run: playwright install firefox"
-        else:
-            hint = "Make sure Firefox is closed (check: pgrep firefox), then run: playwright install firefox"
+        hint = "Make sure Firefox is closed (check: pgrep firefox), then run: playwright install firefox"
     return hint
 
 

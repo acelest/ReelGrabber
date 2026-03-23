@@ -5,19 +5,17 @@
 ### Auth & browser
 - [x] `--login` wizard: opens browser visible, user logs in to Instagram, session saved
 - [x] Login detection: if not logged in during `--collect`, prints clear `--login` instruction
-- [x] Auto-import system cookies (browser-cookie3: Firefox + Chrome)
+- [x] Auto-import system cookies (browser-cookie3: Firefox only)
 - [x] Cookie export: Playwright session → `config/instagram_cookies.txt` (Netscape format for yt-dlp)
-- [x] `--browser firefox|chrome`: choose browser for Playwright + yt-dlp (default: firefox)
-- [x] yt-dlp uses exported cookie file first, falls back to `--cookies-from-browser`
-- [x] Chrome support via Playwright chromium channel
+- [x] yt-dlp uses exported cookie file first
 - [x] Stale cookie detection: auto-refresh if >24h old
 - [x] Consent banner auto-dismiss (cookie dialog, age verification, consent pages)
-- [x] OS-specific error messages: PermissionError on Firefox (Linux locked profile), Chrome keyring (Linux), Keychain (macOS)
+- [x] OS-specific error messages: PermissionError on Firefox
 
 ### Edge cases & robustness
 - [x] yt-dlp missing: clear error + OS-aware install hint (apt/brew/pip/winget)
 - [x] ffmpeg missing: clear error + OS-aware install hint (apt/brew/choco)
-- [x] Browser not found: OS-aware hint for Firefox/Chrome
+- [x] Browser not found: OS-aware hint for Firefox
 - [x] yt-dlp download failure detection: check returncode, detect auth errors, show re-login tip
 - [x] Cookie resolution moved outside download loop (performance)
 - [x] Shared `deps.py` module for all dependency checks (platform-aware)

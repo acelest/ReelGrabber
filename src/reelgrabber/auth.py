@@ -2,7 +2,7 @@ import os
 import platform
 import time
 
-SUPPORTED_BROWSERS = ("firefox", "chrome")
+SUPPORTED_BROWSERS = ("firefox",)
 COOKIES_PATH = os.path.join("config", "instagram_cookies.txt")
 _OS = platform.system()
 
@@ -19,8 +19,6 @@ def _get_playwright_browser(p, browser, user_data_dir, headless):
         viewport={"width": 414, "height": 896},
         user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)",
     )
-    if browser == "chrome":
-        return p.chromium.launch_persistent_context(**kwargs, channel="chrome")
     return p.firefox.launch_persistent_context(**kwargs)
 
 
@@ -108,25 +106,16 @@ def load_system_cookies(browser="firefox"):
     # Try browser-cookie3 first, then direct SQLite fallback for Snap/Flatpak Firefox
     cj = None
     try:
-        if browser == "chrome":
-            cj = browser_cookie3.chrome(domain_name=".instagram.com")
-        else:
-            cj = browser_cookie3.firefox(domain_name=".instagram.com")
+        cj = browser_cookie3.firefox(domain_name=".instagram.com")
     except PermissionError:
-        if browser == "firefox":
-            print(f"  Error: cannot read Firefox cookies — is Firefox still running?")
-            if _OS == "Linux":
-                print("  Close Firefox or try: cp ~/.mozilla/firefox/*.default-release/cookies.sqlite /tmp/")
-            elif _OS == "Darwin":
-                print("  Close Firefox completely (Cmd+Q), then retry.")
-            else:
-                print("  Close Firefox completely, then retry.")
+    except PermissionError:
+        print(f"  Error: cannot read Firefox cookies — is Firefox still running?")
+        if _OS == "Linux":
+            print("  Close Firefox or try: cp ~/.mozilla/firefox/*.default-release/cookies.sqlite /tmp/")
+        elif _OS == "Darwin":
+            print("  Close Firefox completely (Cmd+Q), then retry.")
         else:
-            print(f"  Error: cannot read Chrome cookies — permission denied.")
-            if _OS == "Linux":
-                print("  This can happen if Chrome is using a locked keyring.")
-            elif _OS == "Darwin":
-                print("  macOS may prompt for Keychain access — allow it.")
+            print("  Close Firefox completely, then retry.")
         return None
     except Exception as e:
         print(f"  Warning: could not read {browser} cookies via browser-cookie3: {e}")
