@@ -12,10 +12,11 @@
     <img src="https://img.shields.io/badge/python-3.10+-yellow?style=flat-square" alt="Python Version" />
     <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey?style=flat-square" alt="Platform" />
     <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License" />
+    <a href="https://vercel.com/blog/introducing-geist-pixel"><img src="https://img.shields.io/badge/Typography-Geist_Pixel-black?style=flat-square&logo=vercel&logoColor=white" alt="Powered by Vercel Geist Pixel" /></a>
   </p>
   <p align="center">
     <a href="https://gumroad.com/reelgrabber">
-      <img src="https://img.shields.io/badge/Get%20PRO%20Version-€5-ff0050?style=for-the-badge&logo=gumroad&logoColor=white" alt="Get PRO" />
+      <img src="https://img.shields.io/badge/Get%20PRO%20Version-$5-ff0050?style=for-the-badge&logo=gumroad&logoColor=white" alt="Get PRO" />
     </a>
   </p>
 </p>
@@ -105,7 +106,7 @@ playwright install firefox
 
 ## 💎 FREE vs PRO
 
-| Feature | FREE | PRO (€5 one-time) |
+| Feature | FREE | PRO ($5 one-time) |
 |---------|:---:|:---:|
 | Reels fetching limit | Last 15 | **Unlimited** |
 | Creators limit | 1 | **Unlimited** (`--all`) |
