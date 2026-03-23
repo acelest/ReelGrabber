@@ -1,8 +1,0 @@
-# Netscape HTTP Cookie File
-.instagram.com	TRUE	/	TRUE	1808789565	datr	QZjAacgONWpyn4bN3L9QRMBK
-.instagram.com	TRUE	/	TRUE	1805765569	ig_did	E6337140-7149-48A9-8E19-1862D3FB848C
-.instagram.com	TRUE	/	TRUE	1805765569	ig_nrcb	1
-.instagram.com	TRUE	/	TRUE	1808789569	mid	acCYQQAAAAHja2LoCK338wobqUR0
-.instagram.com	TRUE	/	TRUE	1774846792	dpr	1
-.instagram.com	TRUE	/	TRUE	1774846792	wd	414x896
-.instagram.com	TRUE	/	TRUE	1808801998	csrftoken	aModP5OqSulT-lrNAysFbH

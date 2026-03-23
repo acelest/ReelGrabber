@@ -1,0 +1,25 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# ReelGrabber Data (User content & temporary files)
+data/
+videos/
+exports/
+config/instagram_cookies.txt
+
+# IDE / Tooling
+.claude/
+.pytest_cache/
+.vscode/
+.idea/
+
+# OS specific
+.DS_Store
+Thumbs.db
