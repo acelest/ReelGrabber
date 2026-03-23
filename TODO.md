@@ -45,6 +45,13 @@
 - [x] FREE users who pass custom metadata get a clear message + auto fallback
 - [x] **Competitive Research**: `--export csv` validated for marketing/automation workflows (Excel-ready) ✅
 
+### CI/CD & Delivery
+- [x] Packaging Python officiel via `pyproject.toml` (installation `pip install .`)
+- [x] Versionnement : Flag `--version` dans le CLI
+- [x] Optimisation Git : fichier `.gitignore` robuste pour `venv`, caches et dossiers de `data/`
+- [x] Intégration Continue (CI) : Test automatisé avec `pytest` et `ffmpeg` sur chaque Push GitHub (`ci.yml`)
+- [x] Déploiement Continu (CD) : Création automatique de GitHub Releases lors des tags (`release.yml`)
+
 ### UX & polish
 - [x] FREE upgrade messages: consistent, include `export REELGRABBER_PRO=1`
 - [x] All messages in English
