@@ -1,57 +1,131 @@
-# ReelGrabber 🚀
+# ReelGrabber
 
-**Turn Instagram Reels into a Podcast you can actually consume.**
+**Turn Instagram Reels into audio you can actually consume.**
 
-> "Stop scrolling and start listening. Build your own curiosity-driven podcast for your morning runs."
+Download reels from any creator, get the videos or convert them to MP3 — split per reel (album mode) or merged into one podcast file (medley). Clean metadata and cover art included, even on the free tier.
 
-ReelGrabber downloads reels from your favorite creators, converts them to audio, and builds a clean podcast file for your runs, commutes, or sessions.
+## Setup
 
-$ reelgrab leoballar --update
-$ reelgrab leoballar --build-podcast
-
-## 🏃‍♂️ Use Case: The Deep Learner
-1. **Index** a creator you learn from (e.g., fitness, coding, philosophy).
-2. **Download** their latest reels.
-3. **Build Podcast**: ReelGrabber merges them into one 15-minute audio track.
-4. **Listen** while running or driving. **Zero dopamine scroll, 100% value.**
-
-## 🎯 Free vs PRO
-
-| Feature | FREE | PRO (€5) |
-|---------|------|----------|
-| Creators | 1 | **Unlimited** |
-| Reels max | 20 | **Unlimited** |
-| Auto-Update | ❌ | **✅** |
-| Podcast Engine| ❌ | **✅** |
-
-> **PRO Hook**: Get the full experience. No limits, auto-updates.
-
-## 🏃‍♂️ Use Case: The Deep Learner
-1. **Index** a creator.
-2. **Download** their latest reels (Limit: 20).
-3. **Build Podcast**: PRO users can build the podcast machine.
-4. **Listen** while running. **Zero dopamine scroll, 100% value.**
-
-## 📦 Setup
 ```bash
 git clone https://github.com/acelest/ReelGrabber
 cd ReelGrabber
+python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
-playwright install firefox
-./reelgrabber leoballar --collect
+playwright install firefox   # or: playwright install chromium
 ```
 
-## 🚀 Why ReelGrabber?
-* **Better UX**: Pause, rewind, and skip easily (unlike Instagram's player).
-* **Save Storage**: Audio is 10x smaller than video.
-* **Focus**: Listen while running or driving.
-* **Offline**: Perfect for planes, subways, or areas with bad signal.
+> **Note:** The `./reelgrabber` script auto-detects the local `venv/` and uses it automatically. No need to activate it manually each time.
 
-## 📈 Marketing Strategy
-1. **Reddit**: Post to r/selfhosted, r/productivity, r/SideProject.
-   - *Hook*: "I built a tool that turns reels into podcasts for my runs."
-2. **X/Twitter**: Target "Deep Learning" and "Solopreneur" niches.
-3. **Gumroad**: Simple €9 one-time payment for the PRO features.
+### Requirements
+
+| Dependency | macOS | Linux | Windows |
+|------------|-------|-------|---------|
+| **yt-dlp** | `brew install yt-dlp` | `pip install yt-dlp` | `pip install yt-dlp` |
+| **ffmpeg** | `brew install ffmpeg` | `sudo apt install ffmpeg` | `choco install ffmpeg` |
+| **Browser** | Firefox or Chrome | Firefox or Chrome | Firefox or Chrome |
+
+ReelGrabber checks for missing dependencies at startup and tells you exactly what to install.
+
+## Prerequisite: be logged in to Instagram
+
+ReelGrabber uses your existing browser session. Just make sure you're logged in to Instagram in Firefox or Chrome — that's it.
+
+When you run `--collect`, ReelGrabber automatically imports your cookies. No extra setup.
+
+If auto-import fails (rare — e.g., locked Firefox profile, Chrome keyring issue, 2FA challenge), use the manual fallback:
+
+```bash
+./reelgrabber --login                      # Firefox (default)
+./reelgrabber --login --browser chrome     # Chrome
+```
+
+### Auth details
+
+- Cookies are auto-refreshed when older than 24h
+- Cookie consent banners are auto-dismissed
+- Auth errors during download are detected with a clear re-login message
+- Works on macOS, Linux, and Windows with OS-specific error handling
+
+## Usage
+
+```bash
+# 1. Index reels from any creator
+./reelgrabber <username> --collect
+
+# 2a. Download videos only
+./reelgrabber <username> --download
+
+# 2b. Album mode: individual tagged MP3s with cover art
+./reelgrabber <username> --build-podcast --split
+
+# 2c. Medley: one merged podcast file
+./reelgrabber <username> --build-podcast
+
+# Limit to last N or first N reels
+./reelgrabber <username> --download --last 10
+./reelgrabber <username> --download --first 5
+
+# Export reel list to CSV
+./reelgrabber <username> --export csv
+
+# Multiple creators (creators.yaml)
+./reelgrabber --all --collect
+```
+
+## What you get (even on FREE)
+
+Every MP3 is properly tagged with:
+- **Artist** = creator's display name (from Instagram profile)
+- **Album** = "Creator Name Reels"
+- **Title** = "Creator Name - Reel 1", "Reel 2", etc.
+- **Cover art** = creator's profile picture with ReelGrabber badge
+
+Works out of the box with Apple Music, Lollypop, VLC, any podcast app.
+
+## Free vs PRO
+
+| Feature | FREE | PRO (€5 one-time) |
+|---------|------|-------------------|
+| Creators | 1 | Unlimited |
+| Reels | Last 15 (auto) | Unlimited |
+| Video download | Yes | Yes |
+| Album mode (tagged MP3s) | No | **Yes** |
+| Podcast medley (merged) | Yes | Yes |
+| Auto cover (profile + badge) | Yes | Yes |
+| Auto metadata (artist, album) | Yes | Yes |
+| Custom cover image (`--cover`) | No | **Yes** |
+| Custom metadata (`--title`, `--artist`, `--album`) | No | **Yes** |
+| Incremental update (`--update`) | No | **Yes** |
+| Unlimited creators (`--all`) | No | **Yes** |
+
+**Activate PRO:** `export REELGRABBER_PRO=1`
+
+## PRO: Custom metadata & cover
+
+```bash
+# Use your own cover image (badge is always applied)
+REELGRABBER_PRO=1 ./reelgrabber <username> --build-podcast --cover path/to/cover.jpg
+
+# Override ID3 tags
+REELGRABBER_PRO=1 ./reelgrabber <username> --build-podcast \
+  --title "My Podcast" --artist "Me" --album "Best Of 2024"
+```
+
+Place `assets/badge.png` to use a custom badge overlay on all covers.
+
+## Output structure
+
+```
+data/<username>/
+  reels.json           # indexed shortcodes
+  metadata.json        # {username, full_name}
+  profile.jpg          # creator profile pic
+  audio/               # tagged MP3s + cover_final.jpg
+  <username>_medley.mp3
+videos/<username>/     # downloaded .mp4 files
+exports/               # CSV exports
+```
 
 ---
-> **Pitch**: "Stop wasting time on the 'Explore' tab. Curate your own audio feed."
+
+> Upgrade to PRO: https://gumroad.com/reelgrabber

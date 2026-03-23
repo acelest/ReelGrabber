@@ -2,3 +2,6 @@ playwright
 yt-dlp
 click
 pyyaml
+pillow
+requests
+browser-cookie3

@@ -1,45 +1,86 @@
-# 🚀 SHIP & SELL TODAY (Laser Focus)
+# ReelGrabber — TODO
 
-## 1. Produit (Ship 100%)
-- [x] `--build-podcast` fonctionnel (Conversion + Merge)
-- [x] CLI Integrated (collect, download, update, build-podcast)
-- [x] Limite FREE : **20 reels max** (Frustration ✅)
-- [x] Limite FREE : **1 seul créateur**
-- [x] Limite FREE : **Pas de --update** (Manual only)
-- [x] Flag PRO (hardcoded check via REELGRABBER_PRO=1)
+## Done (MVP shipped)
 
-## 2. Packaging (Ready for Launch)
-- [x] README.md Rewrite (Stricter Pricing Table)
-- [x] Podcast focus + Running usecase
-- [x] GitHub Pages simple (Headline + 3 bullets + Button)
-- [x] Gumroad setup (€5 - ReelGrabber PRO)
+### Auth & browser
+- [x] `--login` wizard: opens browser visible, user logs in to Instagram, session saved
+- [x] Login detection: if not logged in during `--collect`, prints clear `--login` instruction
+- [x] Auto-import system cookies (browser-cookie3: Firefox + Chrome)
+- [x] Cookie export: Playwright session → `config/instagram_cookies.txt` (Netscape format for yt-dlp)
+- [x] `--browser firefox|chrome`: choose browser for Playwright + yt-dlp (default: firefox)
+- [x] yt-dlp uses exported cookie file first, falls back to `--cookies-from-browser`
+- [x] Chrome support via Playwright chromium channel
+- [x] Stale cookie detection: auto-refresh if >24h old
+- [x] Consent banner auto-dismiss (cookie dialog, age verification, consent pages)
+- [x] OS-specific error messages: PermissionError on Firefox (Linux locked profile), Chrome keyring (Linux), Keychain (macOS)
 
-## 3. Marketing (The Hook)
-- [x] Reddit post r/selfhosted / r/productivity
-- [x] "I stopped using Instagram and turned reels into podcasts"
+### Edge cases & robustness
+- [x] yt-dlp missing: clear error + OS-aware install hint (apt/brew/pip/winget)
+- [x] ffmpeg missing: clear error + OS-aware install hint (apt/brew/choco)
+- [x] Browser not found: OS-aware hint for Firefox/Chrome
+- [x] yt-dlp download failure detection: check returncode, detect auth errors, show re-login tip
+- [x] Cookie resolution moved outside download loop (performance)
+- [x] Shared `deps.py` module for all dependency checks (platform-aware)
+
+### Core features
+- [x] CLI: collect, download, build-podcast, split, update, export csv, --all
+- [x] FREE limits: 15 reels (last), 1 creator, no --update
+- [x] PRO gate via `REELGRABBER_PRO=1`
+- [x] Video-only flow (`--download` without build-podcast)
+
+### Audio & metadata
+- [x] Split/album mode: individual tagged MP3s per reel (`--split`)
+- [x] Podcast medley: merge all MP3s into one file (FREE & PRO)
+- [x] Auto cover: profile pic + badge overlay (FREE & PRO)
+- [x] Custom cover: `--cover path/to/img` (PRO), badge always applied
+- [x] Custom badge: place `assets/badge.png`
+- [x] Clean auto metadata for ALL users: artist=creator name, album=creator Reels, title per track
+- [x] Every individual MP3 tagged with ID3: artist, album, title, cover art embedded
+- [x] Medley tagged with ID3: artist, album, title, cover art embedded
+- [x] Custom metadata: `--title`, `--artist`, `--album` (PRO only)
+- [x] FREE users who pass custom metadata get a clear message + auto fallback
+
+### UX & polish
+- [x] FREE upgrade messages: consistent, include `export REELGRABBER_PRO=1`
+- [x] All messages in English
+- [x] Unit tests: 12 passing (downloader limits, branding, FREE/PRO metadata, split/medley, export)
 
 ---
 
-# 📅 Archive / Long Term
-## PRIORITÉ 1 : MVP FREE (Semaine 1 - 4h code)
-- [x] Venv + deps (playwright/firefox/click/pyyaml/yt-dlp)
-- [x] Structure dossiers (src/data/videos/exports/config)
-- [x] creators.yaml (leoballar + huntrillion)
-- [x] CLI squelette (reelgrabber exécutable)
-- [x] reelgrab leoballar --collect     → data/leoballar/reels.json
-- [x] reelgrab leoballar --update      → nouveaux seulement
-- [x] reelgrab leoballar --download    → videos/leoballar/*.mp4
-- [x] Multi-créateurs creators.yaml
-- [x] Anti-doublons shortcode
-- [x] Firefox local sessions
+## To do (pre-launch)
 
-## PRIORITÉ 2 : Value FREE → Conversion (Semaine 2)
-- [x] build podcast (KEY) <!-- Moved up -->
-- [x] reelgrab leoballar --export csv  → liens Excel
-- [x] Sélection N : --last 20 / --first 20
+- [ ] Demo video: 30s showing `--collect -> --build-podcast -> Apple Music/Lollypop`
+- [ ] Landing page (HTML/CSS, GitHub Pages)
+- [ ] Gumroad product page finalized (€5)
+- [ ] Reddit launch posts (r/selfhosted, r/productivity)
 
-## PRIORITÉ 3 : PREMIUM €9 (Semaine 3)
-- [ ] Titres parfaits (caption snippet)
-- [ ] Playlist smooth transitions (FFmpeg)
-- [ ] Multi-créateurs illimité
-- [ ] Reels illimité (99+)
+## Recently completed
+
+- [x] `--last N` / `--first N` filtering for `--download`
+- [x] `--last N` / `--first N` filtering for `--export csv`
+- [x] `--update`: full pipeline — collect new reels → download missing → rebuild podcast (PRO, cron-ready)
+- [x] `--split` gated behind PRO (FREE gets medley only)
+- [x] Auto-venv detection: script re-execs with venv/bin/python3 if not already inside it
+- [x] Unit tests for filters and limits (15 tests passing)
+
+---
+
+## Roadmap (post first sale)
+
+### Phase 1 — Daily value
+- [ ] Smart ordering by recency (use reel date if available)
+
+### Phase 2 — Audio UX
+- [ ] Chapter markers (1 reel = 1 chapter in the merged MP3)
+- [ ] Clean filenames from reel titles
+
+### Phase 3 — Filters & export
+- [ ] `--top N`: sort by view count
+- [ ] `--since DATE`: filter by date
+- [ ] CSV export with filters (last N, date range)
+- [ ] Include reel URL in CSV for marketers
+
+### Phase 4 — Future
+- [ ] FFmpeg smooth transitions / fades between reels
+- [ ] AI-generated titles per reel
+- [ ] Single video download by URL
