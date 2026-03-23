@@ -18,10 +18,9 @@ from pathlib import Path
 
 _CONFIG_PATH = Path.home() / ".reelgrabber" / "config.json"
 
-# Set this to the Gumroad product permalink once the product is created.
-# Found in Gumroad dashboard: Product → Share → short URL slug (e.g. "reelgrabber-pro")
-# Can be overridden via env var for testing.
-_GUMROAD_PRODUCT_PERMALINK = os.getenv("REELGRABBER_GUMROAD_PRODUCT", "reelgrabber-pro")
+# Gumroad internal product_id (returned by the API itself).
+# URL: https://reelgrabber.gumroad.com/l/reelgrabber-pro
+_GUMROAD_PRODUCT_ID = "bC9BHj98d1etcTnU_pXNMg=="
 
 
 def is_pro() -> bool:
@@ -55,7 +54,7 @@ def activate(license_key: str) -> dict:
         resp = requests.post(
             "https://api.gumroad.com/v2/licenses/verify",
             data={
-                "product_permalink": _GUMROAD_PRODUCT_PERMALINK,
+                "product_id": _GUMROAD_PRODUCT_ID,
                 "license_key": license_key,
                 "increment_uses_count": "false",
             },

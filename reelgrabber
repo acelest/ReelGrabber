@@ -89,7 +89,7 @@ def main(username, do_all, license_key, show_status, do_login, collect, download
             click.echo(f"  ✅ PRO — activated via {src}")
         else:
             click.echo(f"  🔒 FREE tier")
-            click.echo(f"  Upgrade at https://gumroad.com/reelgrabber")
+            click.echo(f"  Upgrade: https://reelgrabber.gumroad.com/l/reelgrabber-pro")
         return
 
     # --login: standalone action, no username required
@@ -135,7 +135,7 @@ def main(username, do_all, license_key, show_status, do_login, collect, download
         if update:
             if not IS_PRO:
                 click.echo("  🔒 --update is a PRO feature.")
-                click.echo("  💳 Upgrade (€5): https://gumroad.com/reelgrabber")
+                click.echo("  💳 Upgrade (€5): https://reelgrabber.gumroad.com/l/reelgrabber-pro")
                 click.echo("  Activate: ./reelgrabber --activate YOUR-LICENSE-KEY")
                 continue
             click.echo(f"  🔍 Collecting new reels...")

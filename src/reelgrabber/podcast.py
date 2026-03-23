@@ -157,14 +157,14 @@ def build_podcast(username, videos_dir=None, audio_dir=None, split=False, custom
     # Split mode = PRO only
     if split and not IS_PRO:
         print("  🔒 FREE plan: split mode is PRO-only. Building medley instead.")
-        print("  💳 Upgrade (€5): https://gumroad.com/reelgrabber")
+        print("  💳 Upgrade (€5): https://reelgrabber.gumroad.com/l/reelgrabber-pro")
         split = False
 
     # Custom metadata/cover = PRO only
     if not IS_PRO and (custom_title or custom_artist or custom_album or custom_cover):
         print("  🔒 FREE plan: custom metadata & cover require PRO.")
         print("  Using auto metadata from creator profile instead.")
-        print("  💳 Upgrade (€5): https://gumroad.com/reelgrabber")
+        print("  💳 Upgrade (€5): https://reelgrabber.gumroad.com/l/reelgrabber-pro")
         custom_title = custom_artist = custom_album = custom_cover = None
 
     # --- Cover: profile pic + badge (auto), or custom cover + badge (PRO) ---

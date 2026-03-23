@@ -93,16 +93,16 @@ def download_reels(username, data_dir=None, reels_dir=None, last=None, first=Non
             existing_creators = [d for d in os.listdir(data_parent) if os.path.isdir(os.path.join(data_parent, d))]
             if len(existing_creators) > 1 or (len(existing_creators) == 1 and username not in existing_creators):
                 print(f"  🔒 FREE plan: 1 creator max (you already have: {existing_creators}).")
-                print("  💳 Upgrade to PRO (€5): https://gumroad.com/reelgrabber")
-                print("  Then run: export REELGRABBER_PRO=1")
+                print("  💳 Upgrade to PRO (€5): https://reelgrabber.gumroad.com/l/reelgrabber-pro")
+                print("  Activate: ./reelgrabber --activate YOUR-LICENSE-KEY")
                 capture("cli_free_limit_hit", {"reason": "creator_limit", "tier": "free"})
                 return
 
     # Reels limit (FREE = 15)
     if not IS_PRO and len(reels) > 15:
         print(f"  🔒 FREE plan: 15 reels max.")
-        print("  💳 Upgrade to PRO (€5): https://gumroad.com/reelgrabber")
-        print("  Then run: export REELGRABBER_PRO=1")
+        print("  💳 Upgrade to PRO (€5): https://reelgrabber.gumroad.com/l/reelgrabber-pro")
+        print("  Activate: ./reelgrabber --activate YOUR-LICENSE-KEY")
         capture("cli_free_limit_hit", {"reason": "reel_limit", "tier": "free", "reels_collected": len(reels)})
         to_download = to_download[:max(0, 15 - (len(reels) - len(to_download)))]
         if not to_download:

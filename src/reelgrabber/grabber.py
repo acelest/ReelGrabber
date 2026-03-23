@@ -125,8 +125,8 @@ def collect_reels(username, max_reels=500, browser="firefox"):
             # We allow collection if we are updating an existing creator or if it's the first one
             if len(existing_creators) >= 1 and username not in existing_creators:
                 print(f"  🔒 FREE plan: 1 creator max (you already have: {existing_creators}).")
-                print("  💳 Upgrade to PRO (€5): https://gumroad.com/reelgrabber")
-                print("  Then run: export REELGRABBER_PRO=1")
+                print("  💳 Upgrade to PRO (€5): https://reelgrabber.gumroad.com/l/reelgrabber-pro")
+                print("  Activate: ./reelgrabber --activate YOUR-LICENSE-KEY")
                 capture("cli_free_limit_hit", {"reason": "creator_limit", "tier": "free"})
                 return
 

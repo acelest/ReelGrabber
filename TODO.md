@@ -64,9 +64,14 @@
 ## To do (pre-launch)
 
 - [ ] Demo video: 30s showing `--collect -> --build-podcast -> Apple Music/Lollypop`
-- [ ] Gumroad product page finalized (€5)
 - [ ] Reddit launch posts (r/selfhosted, r/productivity, r/marketing, r/automation)
 - [ ] Direct outreach: Reply to the r/automation "Excel links" thread with ReelGrabber solution
+
+### Marketing & Copywriting (next)
+- [ ] Gumroad checkout page — description produit, bullet points, FAQ
+- [ ] Email post-achat Gumroad — instructions activation + onboarding PRO
+- [ ] Email de bienvenue FREE → nurture vers PRO
+- [ ] Copy landing page — revoir hero headline, pricing CTA
 
 ### Analytics & tracking (PostHog)
 
@@ -98,10 +103,10 @@
 - [x] PostHog `identify(email)` appelé automatiquement à l'activation → bridge web→CLI
 
 #### À faire (manuel)
-- [ ] **Créer le produit Gumroad** — prix €5, cocher "Generate a license key"
-- [ ] **Mettre le permalink Gumroad** dans `license.py` ligne `_GUMROAD_PRODUCT_PERMALINK`
-  - Ex: si l'URL Gumroad est `https://acelest.gumroad.com/l/reelgrabber` → permalink = `reelgrabber`
-- [ ] **Tester une vraie activation** avec une purchase de test Gumroad (0€ coupon)
+- [x] **Créer le produit Gumroad** — https://reelgrabber.gumroad.com/l/reelgrabber-pro
+- [x] **Permalink** `reelgrabber-pro` déjà dans `license.py` (défaut)
+- [ ] **Tester une vraie activation** — créer coupon 100% sur Gumroad → acheter → tester `--activate <clé>`
+  - Note: la clé "sample" du dashboard Gumroad ne passe PAS l'API verify, seule une vraie purchase fonctionne
 - [ ] **Webhook Gumroad** (optionnel) → ping PostHog avec email à chaque achat
 
 ## Recently completed
