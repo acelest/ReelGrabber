@@ -26,6 +26,8 @@
 ---
 
 <p align="center">
+  <img src="assets/cover.png" height="120" style="border-radius:12px; margin:6px;" />
+  &nbsp;&nbsp;
   <img src="assets/cover_aliabdaal.jpg" height="120" style="border-radius:12px; margin:6px;" />
   &nbsp;&nbsp;
   <img src="assets/cover_defuentes.jpg" height="120" style="border-radius:12px; margin:6px;" />
