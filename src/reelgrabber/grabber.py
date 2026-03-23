@@ -440,8 +440,9 @@ def collect_reels(username, max_reels=500, browser="firefox"):
 
                     max_id = None
                     page_num = 0
+                    user_max = max_reels  # will be set after page 1 if more available
 
-                    while len(reels) < max_reels:
+                    while len(reels) < user_max:
                         page_num += 1
                         form_data = {
                             "target_user_id": str(user_id),
@@ -460,14 +461,14 @@ def collect_reels(username, max_reels=500, browser="firefox"):
                         except Exception as e:
                             print(f"\n  ⚠️  Network error: {e}")
                             if page_num == 1:
-                                _collect_reels_scroll_fallback(page, reels, existing_reels, max_reels)
+                                _collect_reels_scroll_fallback(page, reels, existing_reels, user_max)
                             break
 
                         if resp.status_code != 200:
                             print(f"\n  ⚠️  API returned HTTP {resp.status_code} on page {page_num}.")
                             if page_num == 1:
                                 print(f"  ↩️  Falling back to DOM scroll...")
-                                _collect_reels_scroll_fallback(page, reels, existing_reels, max_reels)
+                                _collect_reels_scroll_fallback(page, reels, existing_reels, user_max)
                             break
 
                         try:
@@ -494,7 +495,27 @@ def collect_reels(username, max_reels=500, browser="firefox"):
                         print(f"\r  📌 {len(reels)} reels found (+{new_count} new) — page {page_num}   ", end="", flush=True)
 
                         paging = api_result.get("paging_info", {})
-                        if not paging.get("more_available", False):
+                        more_available = paging.get("more_available", False)
+
+                        # After page 1, if more reels exist, ask user how many to collect
+                        if page_num == 1 and more_available:
+                            print()
+                            print(f"\n  @{username} has many reels.")
+                            raw = input(f"  How many do you want to index? [enter a number, or 'all']: ").strip().lower()
+                            if raw == "all":
+                                user_max = max_reels
+                            else:
+                                try:
+                                    user_max = int(raw)
+                                    if user_max <= 0:
+                                        user_max = len(reels)
+                                        more_available = False
+                                except ValueError:
+                                    print(f"  Invalid input — collecting {len(reels)} reels (page 1 only).")
+                                    user_max = len(reels)
+                                    more_available = False
+
+                        if not more_available:
                             print(f"\n  ✅ All reels collected.")
                             break
                         max_id = paging.get("max_id")

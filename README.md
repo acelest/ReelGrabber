@@ -29,6 +29,12 @@
   <img src="assets/cover.png" alt="ReelGrabber PRO" width="600" />
 </p>
 
+<p align="center">
+  <img src="assets/cover_aliabdaal.jpg" height="80" />
+  &nbsp;
+  <img src="assets/cover_defuentes.jpg" height="80" />
+</p>
+
 ---
 
 Turn Instagram Reels into perfectly tagged, fully offline podcast albums.
