@@ -3,7 +3,7 @@ import { GeistPixelSquare } from "geist/font/pixel";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ReelGrabber - Stop scrolling. Start listening.",
+  title: "ReelGrabber — Stop Scrolling",
   description: "Turn Instagram Reels into perfectly tagged, fully offline podcast albums. Zero distractions, 100% control.",
 };
 
@@ -15,9 +15,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${GeistPixelSquare.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
-      <body className={`${GeistPixelSquare.className} min-h-full flex flex-col`}>{children}</body>
+      <body className={`${GeistPixelSquare.className} font-sans min-h-full flex flex-col bg-surface text-on-surface`}>
+        {children}
+      </body>
     </html>
   );
 }

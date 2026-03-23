@@ -1,51 +1,60 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-geist-pixel-square), sans-serif;
+  --color-surface: var(--surface);
+  --color-surface-low: var(--surface-container-low);
+  --color-surface-mid: var(--surface-container);
+  --color-surface-white: var(--surface-container-lowest);
+  
+  --color-primary: var(--primary-fixed);
+  --color-primary-dim: var(--primary-fixed-dim);
+  --color-on-primary: var(--on-primary-fixed);
+  --color-on-surface: var(--on-surface);
+  
+  --font-sans: var(--font-sans), sans-serif;
+  --font-display: var(--font-display), sans-serif;
+  
+  /* Extra subtle shadow for premium floating elements */
+  --shadow-ambient: 0 20px 40px rgba(0, 0, 0, 0.06);
+
+  /* Apple-style intro animation */
+  --animate-logo-shrink: logo-shrink 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes logo-shrink {
+  0% { transform: scale(5) translateY(-20px); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
 }
 
 :root {
-  --bg-dark: #070709;
-  --text-light: #ffffff;
-  --text-dim: #9ca3af;
-  --accent-primary: #ec4899;
-  --accent-secondary: #8b5cf6;
+  --surface: #f6f6f6;
+  --surface-container-low: #f1f1f1;
+  --surface-container: #e8e8e8;
+  --surface-container-lowest: #ffffff;
   
-  --glass-bg: rgba(255, 255, 255, 0.03);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-hover: rgba(255, 255, 255, 0.06);
-  
-  --blur-strength: 20px;
+  /* The Frank Ocean Orange Vibe */
+  --primary-fixed: #ff7941;
+  --primary-fixed-dim: #ff5e07;
+  --on-primary-fixed: #000000;
+  --on-surface: #2f2f2f;
 }
 
 body {
-  background-color: var(--bg-dark);
-  color: var(--text-light);
+  background-color: var(--surface);
+  color: var(--on-surface);
   -webkit-font-smoothing: antialiased;
-  background-image: 
-      radial-gradient(circle at 15% 50%, rgba(236, 72, 153, 0.15), transparent 25%),
-      radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15), transparent 25%);
-  background-attachment: fixed;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Base resets to enforce the editorial rules */
+h1, h2, h3, h4, .font-display {
+  letter-spacing: -0.02em;
+  line-height: 1.05;
 }
 
-.bg-glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--blur-strength));
-  -webkit-backdrop-filter: blur(var(--blur-strength));
-  border: 1px solid var(--glass-border);
-}
-
-.bg-glass:hover {
-  background: var(--glass-hover);
-}
-
-.border-glass {
-  border: 1px solid var(--glass-border);
+/* Glass gradient radial */
+.hero-gradient-overlay {
+  background-image: radial-gradient(circle at top right, rgba(255, 121, 65, 0.15) 0%, transparent 60%);
+  pointer-events: none;
 }
