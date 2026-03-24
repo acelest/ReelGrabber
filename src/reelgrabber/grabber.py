@@ -515,6 +515,11 @@ def collect_reels(username, max_reels=500, browser="firefox"):
                                     user_max = len(reels)
                                     more_available = False
 
+                        # Check if we've reached the user-requested amount
+                        if len(reels) >= user_max:
+                            print(f"\n  ✅ Collected {len(reels)} reels as requested.")
+                            break
+
                         if not more_available:
                             print(f"\n  ✅ All reels collected.")
                             break

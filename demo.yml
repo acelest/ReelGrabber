@@ -1,0 +1,209 @@
+# The configurations that used for the recording, feel free to edit them
+config:
+
+  # Specify a command to be executed
+  # like `/bin/bash -l`, `ls`, or any other commands
+  # the default is bash for Linux
+  # or powershell.exe for Windows
+  command: bash -l
+  
+  # Specify the current working directory path
+  # the default is the current working directory path
+  cwd: /home/acelestdev/Saas/ReelGrabber
+  
+  # Export additional ENV variables
+  env:
+    recording: true
+  
+  # Explicitly set the number of columns
+  # or use `auto` to take the current
+  # number of columns of your shell
+  cols: 85
+  
+  # Explicitly set the number of rows
+  # or use `auto` to take the current
+  # number of rows of your shell
+  rows: 29
+  
+  # Amount of times to repeat GIF
+  # If value is -1, play once
+  # If value is 0, loop indefinitely
+  # If value is a positive number, loop n times
+  repeat: 0
+  
+  # Quality
+  # 1 - 100
+  quality: 100
+  
+  # Delay between frames in ms
+  # If the value is `auto` use the actual recording delays
+  frameDelay: auto
+  
+  # Maximum delay between frames in ms
+  # Ignored if the `frameDelay` isn't set to `auto`
+  # Set to `auto` to prevent limiting the max idle time
+  maxIdleTime: 2000
+  
+  # The surrounding frame box
+  # The `type` can be null, window, floating, or solid`
+  # To hide the title use the value null
+  # Don't forget to add a backgroundColor style with a null as type
+  frameBox:
+    type: floating
+    title: Terminalizer
+    style:
+      border: 0px black solid
+      # boxShadow: none
+      # margin: 0px
+  
+  # Add a watermark image to the rendered gif
+  # You need to specify an absolute path for
+  # the image on your machine or a URL, and you can also
+  # add your own CSS styles
+  watermark:
+    imagePath: null
+    style:
+      position: absolute
+      right: 15px
+      bottom: 15px
+      width: 100px
+      opacity: 0.9
+  
+  # Cursor style can be one of
+  # `block`, `underline`, or `bar`
+  cursorStyle: block
+  
+  # Font family
+  # You can use any font that is installed on your machine
+  # in CSS-like syntax
+  fontFamily: "Monaco, Lucida Console, Ubuntu Mono, Monospace"
+  
+  # The size of the font
+  fontSize: 12
+  
+  # The height of lines
+  lineHeight: 1
+  
+  # The spacing between letters
+  letterSpacing: 0
+  
+  # Theme
+  theme:
+    background: "transparent"
+    foreground: "#afafaf"
+    cursor: "#c7c7c7"
+    black: "#232628"
+    red: "#fc4384"
+    green: "#b3e33b"
+    yellow: "#ffa727"
+    blue: "#75dff2"
+    magenta: "#ae89fe"
+    cyan: "#708387"
+    white: "#d5d5d0"
+    brightBlack: "#626566"
+    brightRed: "#ff7fac"
+    brightGreen: "#c8ed71"
+    brightYellow: "#ebdf86"
+    brightBlue: "#75dff2"
+    brightMagenta: "#ae89fe"
+    brightCyan: "#b1c6ca"
+    brightWhite: "#f9f9f4"
+  
+# Records, feel free to edit them
+records:
+  - delay: 1597
+    content: "bash: /home/acelestdev/.deno/env: No such file or directory\r\n"
+  - delay: 163
+    content: "bash: /home/acelestdev/.deno/env: No such file or directory\r\n\e[?2004h\e]0;acelestdev@acelest-HP-ProBook: ~/Saas/ReelGrabber\a\e[01;32macelestdev@acelest-HP-ProBook\e[00m:\e[01;34m~/Saas/ReelGrabber\e[00m$ "
+  - delay: 2524
+    content: "\e[7m./reelgrabber leoballar --collect  \e[27m\e[7m \e[27m\e[7m# tape 1\0\e[27m\r\n\r\e[7m./reelgrabber leoballar --download\e[27m\r\n\r\e[7m./reelgrabber leoballar --build-podcast\e[27m"
+  - delay: 556
+    content: "\e[A\e[A\e[A\r\e]0;acelestdev@acelest-HP-ProBook: ~/Saas/ReelGrabber\a\e[01;32macelestdev@acelest-HP-ProBook\e[00m:\e[01;34m~/Saas/ReelGrabber\e[00m$ ./reelgrabber leoballar --collect   # tape 1\r\n\r./reelgrabber leoballar --download\r\n\r./reelgrabber leoballar --build-podcast\r\n\e[?2004l\r"
+  - delay: 646
+    content: "\r\n\U0001F399️  @leoballar\r\n  \U0001F50D Indexing reels...\r\n"
+  - delay: 55
+    content: "  \U0001F4C2 18 reels already indexed.\r\n"
+  - delay: 992
+    content: "  \U0001F310 Launching Firefox...\r\n"
+  - delay: 2477
+    content: "  Navigating to https://www.instagram.com/leoballar/reels/...\r\n"
+  - delay: 7715
+    content: "  Fetching profile info...\r\n"
+  - delay: 32
+    content: "  \U0001F4CA 98 publications on profile.\r\n  \U0001F4F8 Fetching HD profile picture...\r\n"
+  - delay: 65
+    content: "  \U0001F464 Profile: Léo Balla\r\n  \U0001F4DC Collecting reels for @leoballar...\r\n"
+  - delay: 24
+    content: "  \U0001F511 User ID: 1655846017 — fetching reels via API...\r\n"
+  - delay: 916
+    content: "\r  \U0001F4CC 18 reels found (+0 new) — page 1   \r\n\r\n  @leoballar has many reels.\r\n  How many do you want to index? [enter a number, or 'all']: "
+  - delay: 6413
+    content: '5'
+  - delay: 465
+    content: "\r\n"
+  - delay: 1500
+    content: "\r\n"
+  - delay: 451
+    content: "  ✅ Done: 18 reels indexed.\r\n"
+  - delay: 799
+    content: "\r\n\U0001F399️  @leoballar\r\n  ⬇️  Downloading videos...\r\n  \U0001F4CB 18 reels selected.\r\n  ✅ 18 already downloaded, ⬇️  0 to fetch.\r\n\r\n  \U0001F389 Done: 0 downloaded, 0 failed.\r\n  \U0001F4C2 Videos: videos/leoballar/\r\n"
+  - delay: 762
+    content: "\r\n\U0001F399️  @leoballar\r\n  \U0001F3B5 Building audio...\r\n  Converting videos for @leoballar to audio...\r\n  Converting leoballar_DNBevgPoSsT.mp4... "
+  - delay: 1952
+    content: "done\r\n  Converting leoballar_DNoIULjoCBv.mp4... "
+  - delay: 2122
+    content: "done\r\n  Converting leoballar_DOBtyUbCDdo.mp4... "
+  - delay: 1924
+    content: "done\r\n  Converting leoballar_DTvhOzqCK8J.mp4... "
+  - delay: 1568
+    content: "done\r\n  Converting leoballar_DU07CGbiJhg.mp4... "
+  - delay: 1340
+    content: "done\r\n  Converting leoballar_DU8mkJZiMBu.mp4... "
+  - delay: 1709
+    content: "done\r\n  Converting leoballar_DUD93j4CLKd.mp4... "
+  - delay: 1895
+    content: "done\r\n  Converting leoballar_DUGlUG7CLRj.mp4... "
+  - delay: 1818
+    content: "done\r\n  Converting leoballar_DUOPoF1CAZR.mp4... "
+  - delay: 1865
+    content: "done\r\n  Converting leoballar_DUQ-jAaCHI8.mp4... "
+  - delay: 1855
+    content: "done\r\n  Converting leoballar_DUTjWMuCLD4.mp4... "
+  - delay: 2295
+    content: "done\r\n  Converting leoballar_DUWIORxiDDv.mp4... "
+  - delay: 1571
+    content: "done\r\n  Converting leoballar_DUYmhY_iLMQ.mp4... "
+  - delay: 1798
+    content: "done\r\n  Converting leoballar_DUgaU6UCApl.mp4... "
+  - delay: 1530
+    content: "done\r\n  Converting leoballar_DUjD8ZbDs1G.mp4... "
+  - delay: 2138
+    content: "done\r\n  Converting leoballar_DUlatTeiKS_.mp4... "
+  - delay: 2044
+    content: "done\r\n  Converting leoballar_DUoBNW_iCda.mp4... "
+  - delay: 1549
+    content: "done\r\n  Converting leoballar_DUtQvlTCEL_.mp4... "
+  - delay: 1560
+    content: "done\r\n  18 MP3(s) ready in data/leoballar/audio/\r\n"
+  - delay: 78
+    content: "  Tagging MP3s (artist: Léo Balla)...\r\n"
+  - delay: 3271
+    content: "  Merging 18 files into podcast (2s crossfade)...\r\n"
+  - delay: 34486
+    content: "  Podcast created: data/leoballar/leoballar_medley.mp3\r\n  Embedding cover art and metadata on medley...\r\n"
+  - delay: 508
+    content: "  Done: data/leoballar/leoballar_medley.mp3\r\n"
+  - delay: 46
+    content: "  ✅ Podcast ready: data/leoballar/leoballar_medley.mp3\r\n"
+  - delay: 113
+    content: "\e[?2004h\e]0;acelestdev@acelest-HP-ProBook: ~/Saas/ReelGrabber\a\e[01;32macelestdev@acelest-HP-ProBook\e[00m:\e[01;34m~/Saas/ReelGrabber\e[00m$ "
+  - delay: 8537
+    content: e
+  - delay: 320
+    content: x
+  - delay: 149
+    content: i
+  - delay: 242
+    content: t
+  - delay: 258
+    content: "\r\n\e[?2004l\rlogout\r\n"
