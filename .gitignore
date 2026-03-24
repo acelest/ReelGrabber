@@ -12,7 +12,13 @@ env/
 data/
 videos/
 exports/
+downloads/
 config/instagram_cookies.txt
+config/firefox_profile/
+*.mp4
+*.m4a
+*.webm
+*.jsonlz4
 
 # IDE / Tooling
 .claude/
