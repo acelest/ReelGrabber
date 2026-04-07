@@ -156,6 +156,55 @@ def download_reels(username, data_dir=None, reels_dir=None, last=None, first=Non
         _open_folder(reels_dir)
 
 
+def download_single_reel(username, url, reels_dir=None, browser="firefox"):
+    """Download a single reel by direct URL, bypassing reels.json."""
+    if not check_ytdlp():
+        return
+
+    if not reels_dir:
+        reels_dir = os.path.join("videos", username)
+    os.makedirs(reels_dir, exist_ok=True)
+
+    # Extract shortcode from /p/<code>/ or /reel/<code>/
+    import re
+    match = re.search(r'/(?:p|reel)/([A-Za-z0-9_-]+)', url)
+    if not match:
+        print(f"  ❌ Could not extract shortcode from URL: {url}")
+        return
+    shortcode = match.group(1)
+
+    existing = os.listdir(reels_dir)
+    if any(shortcode in f for f in existing):
+        print(f"  ✅ Already downloaded: {shortcode}")
+        return
+
+    cookie_args = _resolve_cookies(browser)
+    out_template = os.path.join(reels_dir, f"{username}_{shortcode}.%(ext)s")
+    cmd = [
+        "yt-dlp",
+        *cookie_args,
+        url,
+        "-o", out_template,
+        "--quiet", "--no-warnings",
+        "--merge-output-format", "mp4"
+    ]
+
+    print(f"  ⬇️  Downloading {shortcode} ... ", end="", flush=True)
+    try:
+        result = subprocess.run(cmd, check=False, capture_output=True, text=True)
+        if result.returncode == 0:
+            print("✅")
+            _open_folder(reels_dir)
+        else:
+            stderr = result.stderr.strip()
+            if "login" in stderr.lower() or "cookie" in stderr.lower() or "403" in stderr:
+                print("❌ auth error (session may have expired)")
+            else:
+                print(f"❌ failed (exit {result.returncode})")
+    except Exception as e:
+        print(f"❌ error: {e}")
+
+
 def _open_folder(path):
     """Open a folder in the system file manager (Linux, macOS, Windows)."""
     import platform

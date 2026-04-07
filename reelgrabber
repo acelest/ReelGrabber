@@ -14,8 +14,8 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "src"))
 
 try:
     from reelgrabber import __version__
-    from reelgrabber.grabber import collect_reels
-    from reelgrabber.downloader import download_reels
+    from reelgrabber.grabber import collect_reels, fetch_profile
+    from reelgrabber.downloader import download_reels, download_single_reel
     from reelgrabber.podcast import build_podcast
     from reelgrabber.exporter import export_to_csv
     from reelgrabber.auth import login_instagram
@@ -35,6 +35,7 @@ except ImportError as e:
 @click.option("--login", "do_login", is_flag=True, help="Log in to Instagram (opens browser window)")
 @click.option("--collect", is_flag=True, help="Index all reels from the creator")
 @click.option("--download", is_flag=True, help="Download .mp4 videos")
+@click.option("--reel", "reel_url", default=None, help="Download a single reel by URL")
 @click.option("--update", is_flag=True, help="Download only new reels [PRO]")
 @click.option("--build-podcast", "do_build_podcast", is_flag=True, help="Convert videos to audio (split or podcast)")
 @click.option("--split", is_flag=True, help="Individual MP3 per reel instead of merged podcast")
@@ -45,7 +46,7 @@ except ImportError as e:
 @click.option("--title", type=str, help="[PRO] Podcast title (ID3 tag)")
 @click.option("--artist", type=str, help="[PRO] Artist name (ID3 tag)")
 @click.option("--album", type=str, help="[PRO] Album name (ID3 tag)")
-def main(username, do_all, license_key, show_status, do_login, collect, download, update,
+def main(username, do_all, license_key, show_status, do_login, collect, download, reel_url, update,
          do_build_podcast, split, cover, export, last, first, title, artist, album):
     browser = "firefox"
     """
@@ -100,7 +101,7 @@ def main(username, do_all, license_key, show_status, do_login, collect, download
             click.echo(f"\n  ✅ Logged in! Now run: ./reelgrabber <username> --collect")
         return
 
-    if not (collect or download or update or do_build_podcast or export):
+    if not (collect or download or reel_url or update or do_build_podcast or export):
         click.echo("  ℹ️  Choose an action: --login, --collect, --download, --build-podcast, or --export.")
         click.echo("  Run ./reelgrabber --help for usage.")
         return
@@ -124,6 +125,20 @@ def main(username, do_all, license_key, show_status, do_login, collect, download
 
     for user in usernames:
         click.echo(f"\n🎙️  @{user}")
+
+        if reel_url:
+            click.echo(f"  ⬇️  Downloading single reel...")
+            download_single_reel(user, reel_url, browser=browser)
+            if do_build_podcast:
+                profile_pic = os.path.join("data", user, "profile.jpg")
+                if not os.path.exists(profile_pic):
+                    click.echo(f"  📸 Fetching profile pic for cover art...")
+                    fetch_profile(user, browser=browser)
+            if do_build_podcast:
+                click.echo(f"  🎵 Building audio...")
+                build_podcast(user, split=split, custom_cover=cover,
+                              custom_title=title, custom_artist=artist, custom_album=album)
+            continue
 
         if collect:
             click.echo(f"  🔍 Indexing reels...")

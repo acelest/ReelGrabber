@@ -105,6 +105,118 @@ def _collect_reels_scroll_fallback(page, reels, existing_reels, max_reels):
         print(f"\n  ⚠️  Scroll error: {e}")
 
 
+def fetch_profile(username, browser="firefox"):
+    """Fetch profile pic + metadata for a username without scraping reels."""
+    data_dir = os.path.join("data", username)
+    os.makedirs(data_dir, exist_ok=True)
+
+    root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    user_data_dir = _get_profile_dir(root_dir, browser)
+    os.makedirs(user_data_dir, exist_ok=True)
+    cookies_path = os.path.join(root_dir, COOKIES_PATH)
+
+    with sync_playwright() as p:
+        print(f"  🌐 Launching {browser.capitalize()} (profile fetch)...")
+        try:
+            context = _get_playwright_browser(p, browser, user_data_dir, headless=True)
+        except Exception as e:
+            print(f"  ❌ Error launching {browser}: {e}")
+            return
+
+        page = context.pages[0]
+
+        _captured_hd_pic = [None]
+        def _capture_profile_pic(response):
+            try:
+                if "web_profile_info" in response.url and response.status == 200:
+                    data = response.json()
+                    hd = data.get("data", {}).get("user", {}).get("profile_pic_url_hd")
+                    if hd:
+                        _captured_hd_pic[0] = hd
+            except Exception:
+                pass
+        page.on("response", _capture_profile_pic)
+
+        try:
+            page.goto(f"https://www.instagram.com/{username}/reels/",
+                      wait_until="domcontentloaded", timeout=60000)
+            time.sleep(5)
+
+            if not is_logged_in(page):
+                sys_cookies = load_system_cookies(browser)
+                if sys_cookies:
+                    inject_cookies_into_context(context, sys_cookies)
+                    export_system_cookies_netscape(browser, cookies_path)
+                    page.reload(wait_until="domcontentloaded", timeout=60000)
+                    time.sleep(5)
+                if not is_logged_in(page):
+                    print("  ❌ Not logged in — run ./reelgrabber --login first.")
+                    context.close()
+                    return
+
+            profile_data = page.evaluate(r"""
+                () => {
+                    const spans = Array.from(document.querySelectorAll('header span'));
+                    const fullName = spans.find(s => s.innerText && s.innerText.length > 1 && !s.innerText.includes('@'))?.innerText;
+                    let profilePic = null;
+                    const ogImage = document.querySelector('meta[property="og:image"]');
+                    if (ogImage) profilePic = ogImage.getAttribute('content');
+                    if (!profilePic) {
+                        const img = document.querySelector('header img');
+                        if (img) profilePic = img.src;
+                    }
+                    if (profilePic && profilePic.includes('/s150x150/'))
+                        profilePic = profilePic.replace('/s150x150/', '/s720x720/');
+                    else if (profilePic && profilePic.includes('/s320x320/'))
+                        profilePic = profilePic.replace('/s320x320/', '/s720x720/');
+                    return { profile_pic: profilePic, full_name: fullName || null };
+                }
+            """)
+
+            metadata = {
+                "username": username,
+                "full_name": profile_data.get("full_name") or username,
+            }
+            with open(os.path.join(data_dir, "metadata.json"), 'w') as f:
+                json.dump(metadata, f, indent=4)
+
+            hd_url = _captured_hd_pic[0]
+            if not hd_url:
+                try:
+                    hd_url = page.evaluate(r"""
+                        async (username) => {
+                            try {
+                                const resp = await fetch('/api/v1/users/web_profile_info/?username=' + username,
+                                    { headers: { 'X-IG-App-ID': '936619743392459' } });
+                                const data = await resp.json();
+                                return data?.data?.user?.profile_pic_url_hd || null;
+                            } catch(e) { return null; }
+                        }
+                    """, username)
+                except Exception:
+                    pass
+            if not hd_url:
+                hd_url = profile_data.get("profile_pic")
+
+            profile_path = os.path.join(data_dir, "profile.jpg")
+            if hd_url:
+                resp = requests.get(hd_url, stream=True)
+                if resp.status_code == 200:
+                    with open(profile_path, 'wb') as f:
+                        for chunk in resp.iter_content(1024):
+                            f.write(chunk)
+                    print(f"  👤 Profile pic saved ({metadata['full_name']})")
+                else:
+                    _generate_fallback_cover(profile_path, username)
+            else:
+                _generate_fallback_cover(profile_path, username)
+
+        except Exception as e:
+            print(f"  ⚠️  fetch_profile error: {e}")
+        finally:
+            context.close()
+
+
 def collect_reels(username, max_reels=500, browser="firefox"):
     """Collect reel links for a given Instagram username using a persistent browser profile."""
     from reelgrabber.telemetry import capture  # noqa: PLC0415
