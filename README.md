@@ -82,7 +82,13 @@ playwright install firefox
 ./reelgrabber <username> --download --last 10 # last 10 reels only
 ./reelgrabber <username> --export csv         # export metadata to CSV
 ./reelgrabber --all --collect                 # [PRO] process all creators.yaml
+
+# Download a single specific reel (no --collect needed)
+./reelgrabber <username> --reel <url>
+./reelgrabber <username> --reel <url> --build-podcast --split
 ```
+
+> `--reel` auto-fetches the creator's profile pic if missing, so cover art + badge are always embedded.
 
 ---
 
