@@ -5,6 +5,9 @@ import sys
 # Auto-activate venv if not already inside it
 _root = os.path.dirname(os.path.abspath(__file__))
 _venv_python = os.path.join(_root, "venv", "bin", "python3")
+if os.path.exists(_venv_python):
+    # yt-dlp installed in the venv must be found too
+    os.environ["PATH"] = os.path.dirname(_venv_python) + os.pathsep + os.environ.get("PATH", "")
 if os.path.exists(_venv_python) and os.path.abspath(sys.executable) != os.path.abspath(_venv_python):
     os.execv(_venv_python, [_venv_python] + sys.argv)
 
@@ -43,11 +46,13 @@ except ImportError as e:
 @click.option("--export", type=click.Choice(["csv"]), help="Export reel list to file")
 @click.option("--last", type=int, help="Use last N reels")
 @click.option("--first", type=int, help="Use first N reels")
+@click.option("--batch", type=click.IntRange(min=1), help="Download N new videos then stop; run again for the next ones")
+@click.option("--pause", type=click.FloatRange(min=0), default=0, help="Seconds to wait between two downloads")
 @click.option("--title", type=str, help="[PRO] Podcast title (ID3 tag)")
 @click.option("--artist", type=str, help="[PRO] Artist name (ID3 tag)")
 @click.option("--album", type=str, help="[PRO] Album name (ID3 tag)")
 def main(username, do_all, license_key, show_status, do_login, collect, download, reel_url, update,
-         do_build_podcast, split, cover, export, last, first, title, artist, album):
+         do_build_podcast, split, cover, export, last, first, batch, pause, title, artist, album):
     browser = "firefox"
     """
     ReelGrabber — Turn Instagram Reels into audio you can actually consume.
@@ -156,7 +161,7 @@ def main(username, do_all, license_key, show_status, do_login, collect, download
             click.echo(f"  🔍 Collecting new reels...")
             collect_reels(user, browser=browser)
             click.echo(f"  ⬇️  Downloading new videos...")
-            download_reels(user, last=last, first=first, browser=browser)
+            download_reels(user, last=last, first=first, browser=browser, batch=batch, pause=pause)
             click.echo(f"  🎵 Rebuilding podcast...")
             build_podcast(user, split=split, custom_cover=cover,
                           custom_title=title, custom_artist=artist, custom_album=album)
@@ -165,7 +170,7 @@ def main(username, do_all, license_key, show_status, do_login, collect, download
 
         if download:
             click.echo(f"  ⬇️  Downloading videos...")
-            download_reels(user, last=last, first=first, browser=browser)
+            download_reels(user, last=last, first=first, browser=browser, batch=batch, pause=pause)
 
         if do_build_podcast:
             click.echo(f"  🎵 Building audio...")

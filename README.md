@@ -80,6 +80,7 @@ playwright install firefox
 ./reelgrabber <username> --build-podcast      # merge into one crossfaded MP3
 ./reelgrabber <username> --build-podcast --split  # [PRO] individual MP3 per reel
 ./reelgrabber <username> --download --last 10 # last 10 reels only
+./reelgrabber <username> --download --batch 30 --pause 8  # 30 new videos, 8 s apart; run again for the next 30
 ./reelgrabber <username> --export csv         # export metadata to CSV
 ./reelgrabber --all --collect                 # [PRO] process all creators.yaml
 
