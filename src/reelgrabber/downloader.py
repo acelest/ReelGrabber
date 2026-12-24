@@ -1,9 +1,59 @@
 import os
 import json
+import re
 import subprocess
 import time
+from datetime import datetime, timezone
 
 from reelgrabber.deps import check_ytdlp
+
+_SHORTCODE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+_INSTAGRAM_EPOCH_MS = 1314220021721
+MAX_FAILURES_IN_A_ROW = 3
+
+
+def reel_id(shortcode):
+    """Numeric Instagram media ID encoded in a shortcode. Newer reels have bigger IDs."""
+    n = 0
+    for char in shortcode[:11]:
+        n = n * 64 + _SHORTCODE_ALPHABET.index(char)
+    return n
+
+
+def reel_date(shortcode):
+    """Publication day (UTC) as YYYY-MM-DD, read from the shortcode: no network needed."""
+    ms = (reel_id(shortcode) >> 23) + _INSTAGRAM_EPOCH_MS
+    return datetime.fromtimestamp(ms / 1000, timezone.utc).strftime("%Y-%m-%d")
+
+
+def number_reels(reels):
+    """Sort newest first and number them: 001 is always the most recent reel."""
+    unique = {item["shortcode"]: item for item in reels}
+    ordered = sorted(unique.values(), key=lambda item: reel_id(item["shortcode"]), reverse=True)
+    return [{**item, "number": i} for i, item in enumerate(ordered, 1)]
+
+
+def reel_stem(username, item):
+    """File name without extension: 001_2026-09-21_username_SHORTCODE."""
+    return f"{item['number']:03d}_{reel_date(item['shortcode'])}_{username}_{item['shortcode']}"
+
+
+def rename_existing(username, reels, reels_dir):
+    """Give files already on disk their current number (new reels shift the others)."""
+    files = os.listdir(reels_dir)
+    renamed = 0
+    for item in reels:
+        # Also matches yt-dlp partial files, so an interrupted download can resume
+        pattern = re.compile(rf"^(?:\d+_\d{{4}}-\d{{2}}-\d{{2}}_)?{re.escape(username)}_{re.escape(item['shortcode'])}(\..+)$")
+        for name in files:
+            match = pattern.match(name)
+            if not match:
+                continue
+            target = reel_stem(username, item) + match.group(1)
+            if name != target and not os.path.exists(os.path.join(reels_dir, target)):
+                os.rename(os.path.join(reels_dir, name), os.path.join(reels_dir, target))
+                renamed += 1
+    return renamed
 
 def _resolve_cookies(browser, root_dir=None):
     """Resolve cookie args for yt-dlp once (not per-reel).
@@ -34,8 +84,10 @@ def _try_refresh_cookies(browser, cookies_file):
     except Exception:
         pass
 
-def download_reels(username, data_dir=None, reels_dir=None, last=None, first=None, browser="firefox"):
-    """Download .mp4 videos for a given username based on the indexed reels.json."""
+def download_reels(username, data_dir=None, reels_dir=None, last=None, first=None, browser="firefox",
+                   batch=None, pause=0):
+    """Download .mp4 videos for a given username based on the indexed reels.json, newest first.
+    batch: stop after N new videos (run again for the next ones). pause: seconds between two videos."""
     from reelgrabber.telemetry import capture  # noqa: PLC0415
 
     # Check yt-dlp is available
@@ -64,6 +116,11 @@ def download_reels(username, data_dir=None, reels_dir=None, last=None, first=Non
     from reelgrabber.license import is_pro  # noqa: PLC0415
     IS_PRO = is_pro()
 
+    reels = number_reels(reels)
+    renamed = rename_existing(username, reels, reels_dir)
+    if renamed:
+        print(f"  🔢 {renamed} files renumbered.")
+
     if last:
         print(f"  🎯 Selecting last {last} reels (most recent).")
         reels = reels[:last]
@@ -75,13 +132,9 @@ def download_reels(username, data_dir=None, reels_dir=None, last=None, first=Non
         reels = reels[:15]
 
     print(f"  📋 {len(reels)} reels selected.")
-    existing_files = os.listdir(reels_dir)
-    to_download = []
-
-    for item in reels:
-        shortcode = item['shortcode']
-        if not any(shortcode in f for f in existing_files):
-            to_download.append(item)
+    # Only a finished .mp4 counts: a partial file left by a lost connection is resumed
+    existing_files = set(os.listdir(reels_dir))
+    to_download = [item for item in reels if f"{reel_stem(username, item)}.mp4" not in existing_files]
 
     print(f"  ✅ {len(reels) - len(to_download)} already downloaded, ⬇️  {len(to_download)} to fetch.")
 
@@ -109,17 +162,28 @@ def download_reels(username, data_dir=None, reels_dir=None, last=None, first=Non
             print("  ✅ FREE limit reached — nothing new to download.")
             return
 
+    remaining = len(to_download)
+    if batch and remaining > batch:
+        to_download = to_download[:batch]
+        print(f"  📦 Batch of {batch}: {to_download[0]['number']:03d} to {to_download[-1]['number']:03d}.")
+    if not to_download:
+        print("  ✅ Everything is already downloaded.")
+        return
+
     # Resolve cookies once before the loop
     cookie_args = _resolve_cookies(browser)
 
     succeeded = 0
     failed = 0
+    failures_in_a_row = 0
     for i, item in enumerate(to_download):
-        shortcode = item['shortcode']
+        if i and pause:
+            time.sleep(pause)
         url = item['url']
-        print(f"  [{i+1}/{len(to_download)}] {shortcode} ... ", end="", flush=True)
+        stem = reel_stem(username, item)
+        print(f"  [{i+1}/{len(to_download)}] {stem} ... ", end="", flush=True)
 
-        out_template = os.path.join(reels_dir, f"{username}_{shortcode}.%(ext)s")
+        out_template = os.path.join(reels_dir, f"{stem}.%(ext)s")
 
         cmd = [
             "yt-dlp",
@@ -135,8 +199,10 @@ def download_reels(username, data_dir=None, reels_dir=None, last=None, first=Non
             if result.returncode == 0:
                 print("✅")
                 succeeded += 1
+                failures_in_a_row = 0
             else:
                 failed += 1
+                failures_in_a_row += 1
                 stderr = result.stderr.strip()
                 if "login" in stderr.lower() or "cookie" in stderr.lower() or "403" in stderr:
                     print("❌ auth error (session may have expired)")
@@ -145,8 +211,13 @@ def download_reels(username, data_dir=None, reels_dir=None, last=None, first=Non
         except Exception as e:
             print(f"❌ error: {e}")
             failed += 1
+            failures_in_a_row += 1
 
-    print(f"\n  🎉 Done: {succeeded} downloaded, {failed} failed.")
+        if failures_in_a_row >= MAX_FAILURES_IN_A_ROW:
+            print(f"  ⏸️  {MAX_FAILURES_IN_A_ROW} failures in a row: stopping (connection, session or Instagram limit).")
+            break
+
+    print(f"\n  🎉 Done: {succeeded} downloaded, {failed} failed, {remaining - succeeded} left.")
     print(f"  📂 Videos: {reels_dir}/")
     if failed > 0:
         print("  💡 Tip: session may have expired. Re-login in your browser, then: ./reelgrabber --login")

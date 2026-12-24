@@ -3,7 +3,6 @@ import json
 import time
 import requests
 from PIL import Image, ImageDraw, ImageFont
-from playwright.sync_api import sync_playwright
 from reelgrabber.auth import (
     _get_profile_dir, _get_playwright_browser, _install_hint,
     export_cookies_netscape, is_logged_in, load_system_cookies,
@@ -115,6 +114,7 @@ def fetch_profile(username, browser="firefox"):
     os.makedirs(user_data_dir, exist_ok=True)
     cookies_path = os.path.join(root_dir, COOKIES_PATH)
 
+    from playwright.sync_api import sync_playwright  # noqa: PLC0415 (only needed to browse, not to download)
     with sync_playwright() as p:
         print(f"  🌐 Launching {browser.capitalize()} (profile fetch)...")
         try:
@@ -261,6 +261,7 @@ def collect_reels(username, max_reels=500, browser="firefox"):
         except Exception as e:
             print(f"  Warning: could not read {json_path}: {e}")
 
+    from playwright.sync_api import sync_playwright  # noqa: PLC0415 (only needed to browse, not to download)
     with sync_playwright() as p:
         print(f"  🌐 Launching {browser.capitalize()}...")
         try:
